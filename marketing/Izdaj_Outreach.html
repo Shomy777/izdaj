@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izdaj Outreach • Email kontrolna tabla</title>
+  <style>
+    :root {
+      --bg: #0b1117;
+      --surface: #121a23;
+      --surface-2: #182330;
+      --border: #243344;
+      --text: #eef4f8;
+      --muted: #93a4b7;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.38;
+      font-size: 13.5px;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 14px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .right-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .panel-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .panel-drawer[hidden] {
+      display: none;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .input-std,
+    .select-std,
+    .textarea-std {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .input-std:focus,
+    .select-std:focus,
+    .textarea-std:focus {
+      border-color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-card.kpi-alert {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .kpi-card.kpi-go {
+      border-color: rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.07);
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .niche-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+
+    .niche-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ab-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .ab-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .ab-chip.a {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: rgba(59, 130, 246, 0.14);
+      color: #bfdbfe;
+    }
+
+    .ab-chip.b {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fde68a;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #dbeafe;
+    }
+
+    .pill.pill-green.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #d1fae5;
+    }
+
+    .pill-count {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .search-box {
+      width: 265px;
+      max-width: 100%;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table.outreach-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+    }
+
+    table.outreach-table thead th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 9px 10px;
+      background: #0f161f;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tr.contact-row {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr.contact-row:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    tr.contact-row td {
+      padding: 8px 10px;
+      vertical-align: middle;
+    }
+
+    .firm-cell {
+      min-width: 290px;
+    }
+
+    .firm-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-id {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #93c5fd;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .firm-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .niche-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      white-space: nowrap;
+    }
+
+    .country-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+
+    .ab-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ab-tag.ab-a {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.42);
+    }
+
+    .ab-tag.ab-b {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+
+    .site-link {
+      font-size: 11px;
+      color: #93c5fd;
+      text-decoration: none;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    .site-link:hover {
+      text-decoration: underline;
+    }
+
+    .firm-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      padding-left: 36px;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .email-btn {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .email-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sub-copy-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .mini-chip {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0f161f;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    tr.contact-row.copied-focus,
+    tr.contact-row.copied-focus:hover {
+      background: rgba(167, 139, 250, 0.18);
+      box-shadow: inset 4px 0 0 #a78bfa;
+    }
+
+    select.status-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      max-width: 185px;
+    }
+
+    select.status-select option {
+      background: #121a23;
+      color: #eef4f8;
+    }
+
+    select.status-select.ready { background: var(--accent-soft); border-color: rgba(59, 130, 246, 0.4); color: #bfdbfe; }
+    select.status-select.sent_1 { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    select.status-select.sent_2 { background: var(--purple-soft); border-color: rgba(167, 139, 250, 0.4); color: #ddd6fe; }
+    select.status-select.called { background: rgba(45, 212, 191, 0.18); border-color: rgba(45, 212, 191, 0.45); color: #99f6e4; }
+    select.status-select.replied { background: rgba(245, 158, 11, 0.2); border-color: rgba(251, 191, 36, 0.48); color: #fde68a; }
+    select.status-select.interested { background: #065f46; border-color: var(--green); color: #ecfdf5; }
+    select.status-select.example_sent { background: rgba(14, 165, 233, 0.24); border-color: rgba(56, 189, 248, 0.52); color: #e0f2fe; }
+    select.status-select.pilot { background: #047857; border-color: #34d399; color: #ffffff; }
+    select.status-select.bounced { background: rgba(251, 146, 60, 0.16); border-color: rgba(251, 146, 60, 0.42); color: #fdba74; }
+    select.status-select.declined { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    select.status-select.skipped { background: rgba(148, 163, 184, 0.16); border-color: rgba(148, 163, 184, 0.35); color: #cbd5e1; }
+
+    .date-input {
+      width: 74px;
+      padding: 5px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 12px;
+      text-align: center;
+      outline: none;
+    }
+
+    .note-input {
+      width: 100%;
+      min-width: 160px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .actions-cell {
+      white-space: nowrap;
+    }
+
+    .actions {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: #415872;
+      background: #1e2c3c;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-mail {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.4);
+      color: #bfdbfe;
+    }
+
+    .btn-purple {
+      background: rgba(167, 139, 250, 0.14);
+      border-color: rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+    }
+
+    tr.msg-drawer {
+      background: #0d141c;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr.msg-drawer[hidden] {
+      display: none;
+    }
+
+    tr.msg-drawer td {
+      padding: 10px 14px 12px;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .subject-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .subject-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .subject-input {
+      flex: 1;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #091017;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    textarea.msg-box {
+      width: 100%;
+      min-height: 155px;
+      resize: vertical;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #091017;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+    }
+
+    .drawer-foot {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .drawer-foot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .second-ping-preview {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(167, 139, 250, 0.38);
+      background: rgba(167, 139, 250, 0.08);
+    }
+
+    .second-ping-preview[hidden] {
+      display: none;
+    }
+
+    .second-ping-preview-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #ddd6fe;
+      margin-bottom: 5px;
+    }
+
+    .second-ping-preview-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.44;
+      color: var(--text);
+    }
+
+    .phone-script-box {
+      margin-top: 9px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.08);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .phone-script-box[hidden] {
+      display: none;
+    }
+
+    .phone-script-box h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .phone-script-box ol {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+
+    .log-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+    }
+
+    .log-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .log-time {
+      font-family: Consolas, ui-monospace, monospace;
+      color: #93c5fd;
+      font-size: 11.5px;
+    }
+
+    .export-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 14, 0.78);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .inline-error {
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #1e3a8a;
+      color: #eff6ff;
+      border: 1px solid var(--accent);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-std,
+      .select-std,
+      .textarea-std,
+      .search-box {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-label="Izdaj">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36" role="img" aria-label="Izdaj">
+            <defs>
+              <linearGradient id="out_iz_bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1D4ED8"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect width="256" height="256" rx="56" fill="url(#out_iz_bg)"/>
+            <rect x="64" y="54" width="128" height="148" rx="16" fill="#FFFFFF"/>
+            <rect x="113" y="80" width="30" height="84" rx="8" fill="#1D4ED8"/>
+            <rect x="94" y="76" width="68" height="16" rx="8" fill="#1D4ED8"/>
+            <rect x="94" y="154" width="68" height="16" rx="8" fill="#1D4ED8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Izdaj Outreach • Email i poziv kontrolna tabla</h1>
+          <p class="subtitle" id="headerSubtitle">Učitavanje podataka...</p>
+        </div>
+      </div>
+      <div class="right-tools">
+        <button class="btn btn-primary" id="addLeadBtn" type="button">+ Dodaj firmu</button>
+        <button class="btn btn-purple" id="toggleLogBtn" type="button">Dnevnik</button>
+        <button class="btn" id="toggleSigBtn" type="button">Potpis</button>
+        <button class="btn btn-mail" id="exportTextBtn" type="button">Export</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <section class="panel-drawer" id="sigPanel" hidden>
+      <div class="panel-head">
+        <span class="panel-title">Potpis pošiljaoca (Faza 0/1 validacija ide sa postojećeg ličnog mejla vlasnika, bez kupovine domena)</span>
+        <button class="btn btn-sm" id="closeSigBtn" type="button">Zatvori</button>
+      </div>
+      <div class="sig-grid">
+        <div class="field-group">
+          <label class="field-label" for="sigNameInput">Ime i prezime</label>
+          <input class="input-std" id="sigNameInput" type="text" placeholder="Mišo Aleksić" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sigPhoneInput">Telefon (opciono)</label>
+          <input class="input-std" id="sigPhoneInput" type="text" placeholder="06X/..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sigProjectInput">Naziv projekta</label>
+          <input class="input-std" id="sigProjectInput" type="text" placeholder="Izdaj" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sigEmailInput">Postojeći lični email</label>
+          <input class="input-std" id="sigEmailInput" type="email" placeholder="vas.licni@gmail.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sigLinkInput">Link ka prikazu (opciono)</label>
+          <input class="input-std" id="sigLinkInput" type="text" placeholder="https://izdaj-prikaz.pages.dev" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-drawer" id="logPanel" hidden>
+      <div class="panel-head">
+        <span class="panel-title">Dnevnik aktivnosti (sve akcije sa tačnim vremenom)</span>
+        <div class="drawer-foot-actions">
+          <button class="btn btn-sm btn-ghost" id="clearLogBtn" type="button">Obriši dnevnik</button>
+          <button class="btn btn-sm" id="closeLogBtn" type="button">Zatvori</button>
+        </div>
+      </div>
+      <div class="log-list" id="logList"></div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="niche-bar">
+      <div class="niche-pills" id="nichePills"></div>
+      <div class="ab-summary" id="abSummary"></div>
+    </section>
+
+    <div class="export-strip">
+      <span><strong>Bekap i izvoz evidencije:</strong></span>
+      <button class="btn btn-sm" id="downloadCsvBtn" type="button">Preuzmi CSV</button>
+      <button class="btn btn-sm" id="downloadJsonBtn" type="button">Sačuvaj JSON backup</button>
+      <label class="btn btn-sm" for="importJsonInput" style="cursor:pointer;">Uvezi JSON</label>
+      <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+      <span id="importErrorMsg" class="inline-error" hidden></span>
+      <span>• Klik na email kopira adresu, a Kopiraj kopira naslov i tekst poruke i automatski beleži status i datum.</span>
+    </div>
+
+    <div class="controls">
+      <div class="filter-pills" id="stats"></div>
+      <input id="searchInput" class="search-box" type="search" placeholder="Pretraži firmu, grad, email, nišu, belešku..." />
+    </div>
+
+    <div class="table-wrap">
+      <table class="outreach-table">
+        <thead>
+          <tr>
+            <th>Firma, tržište i niša</th>
+            <th>Email i telefon</th>
+            <th>Status</th>
+            <th>Datum</th>
+            <th>Beleška</th>
+            <th>Akcije</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL: DODAJ FIRMU -->
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+      <div class="panel-head">
+        <span class="panel-title" id="addModalTitle">Dodaj novu firmu u listu</span>
+        <button class="btn btn-sm btn-ghost" id="closeAddModalBtn" type="button">✕</button>
+      </div>
+      <form id="addLeadForm">
+        <div class="modal-grid">
+          <div class="field-group">
+            <label class="field-label" for="newFirmName">Naziv firme *</label>
+            <input class="input-std" id="newFirmName" type="text" required placeholder="Npr. Alat Centar" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmCity">Grad *</label>
+            <input class="input-std" id="newFirmCity" type="text" required placeholder="Beograd / Banja Luka" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmEmail">Primarni email *</label>
+            <input class="input-std" id="newFirmEmail" type="email" required placeholder="info@firma.rs" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmCountry">Tržište *</label>
+            <select class="select-std" id="newFirmCountry">
+              <option value="RS">Srbija (RSD)</option>
+              <option value="BiH">Bosna i Hercegovina (KM)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmPhone">Telefon (opciono)</label>
+            <input class="input-std" id="newFirmPhone" type="text" placeholder="063/..." />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmWeb">Sajt (opciono)</label>
+            <input class="input-std" id="newFirmWeb" type="text" placeholder="firma.rs" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmNiche">Niša *</label>
+            <select class="select-std" id="newFirmNiche">
+              <option value="A">A • Alati i mašine</option>
+              <option value="B">B • Event oprema</option>
+              <option value="C">C • Ski i bike</option>
+              <option value="D">D • Foto i video</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="newFirmAb">Varijanta emaila</label>
+            <select class="select-std" id="newFirmAb">
+              <option value="A">A • Kratka</option>
+              <option value="B">B • Direktna</option>
+            </select>
+          </div>
+          <div class="field-group full">
+            <label class="field-label" for="newFirmAssortment">Oprema u najmu *</label>
+            <input class="input-std" id="newFirmAssortment" type="text" required placeholder="Kratak opis opreme koju izdaju" />
+          </div>
+          <div class="field-group full">
+            <label class="field-label" for="newFirmSignal">Signal / napomena</label>
+            <input class="input-std" id="newFirmSignal" type="text" placeholder="Npr. Pozivi i sveska na pultu" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cancelAddModalBtn" type="button">Otkaži</button>
+          <button class="btn btn-primary" type="submit">Sačuvaj firmu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POTVRDA AKCIJE (BEZ NATIVNIH CONFIRM/ALERT) -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="panel-head">
+        <span class="panel-title" id="confirmModalTitle">Potvrda akcije</span>
+        <button class="btn btn-sm btn-ghost" id="closeConfirmBtn" type="button">✕</button>
+      </div>
+      <p id="confirmModalMsg" style="margin: 0 0 12px; color: var(--muted);"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelConfirmBtn" type="button">Odustani</button>
+        <button class="btn btn-primary" id="okConfirmBtn" type="button">Potvrdi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "izdaj_outreach_v1";
+
+    const NICHES = {
+      A: { code: "A", label: "A • Alati i mašine", full: "Rentali građevinskog alata, mašina i skela", modeHint: "serijske mašine sa QR kodom i servisom (hilti, vibro ploče, agregati) i grupne skele/podupirače" },
+      B: { code: "B", label: "B • Event oprema", full: "Rentali šatora, stolova, stolica i ozvučenja", modeHint: "grupnu opremu po komadu (stolice, stolovi bez lepljenja QR na svaku stolicu) i pojedinačne šatore/ozvučenje" },
+      C: { code: "C", label: "C • Ski i bike", full: "Ski, snoubord i e-bike rentali", modeHint: "brzo skeniranje skija i bordova na pultu za najviše 15 sekundi uz evidenciju depozita" },
+      D: { code: "D", label: "D • Foto i video", full: "Rentali kamera, objektiva, dronova i rasvete", modeHint: "serijske kamere/objektive sa servisnim dnevnikom i prateće baterije/kablove u torbi" }
+    };
+
+    const STATUS_LABELS = {
+      ready: "Spremno za 1. kontakt",
+      sent_1: "Poslat 1. email",
+      sent_2: "Poslat 2. email",
+      called: "Pozvan telefonom",
+      replied: "Odgovorili (u toku)",
+      interested: "Zainteresovani",
+      example_sent: "Poslat primer / Poziv",
+      pilot: "Pilot (GO)",
+      bounced: "Neispravan email",
+      declined: "Odbili",
+      skipped: "Preskočeno"
+    };
+
+    const FILTER_DEFS = [
+      { key: "ready", label: "Za slanje" },
+      { key: "followup_due", label: "Follow-up (3+ dana)" },
+      { key: "interested", label: "Zainteresovani / GO" },
+      { key: "sent", label: "Poslato / Pozvano" },
+      { key: "all", label: "Svi" },
+      { key: "closed", label: "Odbili / Bounce" }
+    ];
+
+    const BASE_CONTACTS = [
+      { id: "I01", name: "Rent Mašina", city: "Beograd", country: "RS", niche: "A", ab: "A", email: "rentmasinabg@gmail.com", altEmail: "", phone: "060/33-55-671, 060/33-55-672", web: "rentmasina.rs", assortment: "Vibro ploče, agregati, hilti čekići, brusilice i baštenski alat", signal: "Najam profesionalnih mašina, pult i dostava na gradilište", greeting: "Poštovani,", customHook: "Primetili smo da Rent Mašina svakodnevno izdaje veliki broj različitih građevinskih mašina, vibro ploča i agregata gde je u jutarnjoj gužvi presudno da se tačno zna šta je na gradilištu a šta je slobodno." },
+      { id: "I02", name: "Alat Rent", city: "Beograd", country: "RS", niche: "A", ab: "B", email: "alatrentbeograd@gmail.com", altEmail: "", phone: "062/975-1270", web: "alatrent.rs", assortment: "Građevinski alat, pikameri, bušilice, žirafe za zidove, usisivači", signal: "Aktivan najam građevinskog alata u Beogradu", greeting: "Poštovani,", customHook: "Kod čestog izdavanja pikamera, bušilica i mašina za zidove majstorima, ručno pisanje reversa i praćenje ko nije vratio alat posle vikenda oduzima mnogo vremena." },
+      { id: "I03", name: "Najam Alata d.o.o.", city: "Gajdobra / Novi Sad", country: "RS", niche: "A", ab: "A", email: "info@najamalata.rs", altEmail: "", phone: "", web: "najamalata.rs", assortment: "Građevinski, ručni i baštenski alat za najam", signal: "Specijalizovana firma za najam alata", greeting: "Poštovani,", customHook: "Kada više izvođača u isto vreme rezerviše alat za isti datum, papirna sveska ili Excel tabela na jednom računaru lako napravi preklapanje termina." },
+      { id: "I04", name: "Servis Alata Kozomara", city: "Beograd (Meljak)", country: "RS", niche: "A", ab: "B", email: "servis@kozomara.co.rs", altEmail: "nedjak1@gmail.com", phone: "011/83-40-116, 064/11-24-196", web: "kozomara.co.rs", assortment: "Servis, prodaja i iznajmljivanje profesionalnog ručnog alata", signal: "Kombinacija servisa i izdavanja profesionalnog alata", greeting: "Poštovani,", customHook: "Pošto pored izdavanja radite i servis alata, verujemo da Vam je važno da na jednom mestu vidite servisnu istoriju svakog konkretnog primerka i ko ga je poslednji koristio." },
+      { id: "I05", name: "NS Union Tehnika", city: "Novi Sad / Beograd / Niš", country: "RS", niche: "A", ab: "A", email: "office@nsunion.co.rs", altEmail: "info@nsunion.co.rs", phone: "", web: "nsunion.rs", assortment: "Građevinske mašine i mehanizacija za najam", signal: "Više lokacija (NS, BG, NI) sa potrebom za jedinstvenim stanjem", greeting: "Poštovani,", customHook: "Kod iznajmljivanja građevinske mehanizacije kroz više gradova, najteži deo je brz uvid u zauzeće mašina po datumu i čisti reversi sa stanjem pri preuzimanju." },
+      { id: "I06", name: "ATI Services / Iznajmi alat", city: "Beograd", country: "RS", niche: "A", ab: "B", email: "info@ati.rs", altEmail: "", phone: "", web: "iznajmljivanjealata.rs", assortment: "Iznajmljivanje profesionalnog alata i građevinske opreme", signal: "Specijalizovan portal za najam alata", greeting: "Poštovani,", customHook: "Za ekipu koja na pultu izdaje alat majstorima i firmama, svaka ušteda sekundi prilikom pravljenja reversa i evidencije depozita znači manje gužve ujutru." },
+      { id: "I07", name: "Rentiranje alata Umka", city: "Beograd (Umka)", country: "RS", niche: "A", ab: "A", email: "petar6533@gmail.com", altEmail: "", phone: "", web: "rent-alata.rs", assortment: "Iznajmljivanje građevinskih i ručnih alata", signal: "Manji rental sa direktnim kontaktom vlasnika", greeting: "Poštovani,", customHook: "U manjem rentalu alata gde se sve rešava na telefonu i pultu, najskuplje je kada mašina ostane kod kupca duže od dogovora ili se ne zna u kakvom je stanju izdata." },
+      { id: "I08", name: "Gradilište.rs", city: "Vršac / Srbija", country: "RS", niche: "A", ab: "B", email: "office@gradiliste.rs", altEmail: "", phone: "", web: "gradiliste.rs", assortment: "Hilti čekići, vibro ploče, isušivači vlage, agregati i mašine", signal: "Široka ponuda građevinske opreme i alata", greeting: "Poštovani,", customHook: "Kada istovremeno iznajmljujete hilti čekiće, vibro ploče i isušivače vlage različitim izvođačima, ručno praćenje rokova povraćaja i depozita brzo postane naporno." },
+      { id: "I09", name: "Građevinski Centar Dojčinović", city: "Srbija", country: "RS", niche: "A", ab: "A", email: "izgradnjact@gmail.com", altEmail: "", phone: "", web: "gradjevinskicentar.rs", assortment: "Skele, mašine, dizalice i građevinski podupirači", signal: "Kombinacija serijskih mašina i grupnih skela/podupirača", greeting: "Poštovani,", customHook: "Pošto istovremeno izdajete i mašine na komad i stotine građevinskih podupirača i skela na količinu, klasični programi za magacin najčešće ne umeju da prate oba načina prosto." },
+      { id: "I10", name: "Skela Najam", city: "Srbija", country: "RS", niche: "A", ab: "B", email: "office@skelanajam.rs", altEmail: "", phone: "", web: "skelanajam.rs", assortment: "Ramovske, cevaste i pokretne skele na količinu", signal: "Grupni inventar skela na više gradilišta", greeting: "Poštovani,", customHook: "Kod izdavanja skela i elemenata na količinu, najveći izazov je u svakom trenutku znati koliko je tačno polja slobodno za sledeći vikend i na kom gradilištu stoji ostatak." },
+      { id: "I11", name: "Pokretna Skela", city: "Beograd / Srbija", country: "RS", niche: "A", ab: "A", email: "office@pokretnaskela.rs", altEmail: "", phone: "", web: "pokretnaskela.rs", assortment: "Pokretne aluminijumske skele različitih visina", signal: "Specijalizovan najam aluminijumskih skela", greeting: "Poštovani,", customHook: "Za brze rezervacije pokretnih aluminijumskih skela po danu i nedelji, pregledan kalendar zauzeća sa telefona sprečava da dve ekipe računaju na istu skelu." },
+      { id: "I12", name: "Sve za skele", city: "Beograd / Srbija", country: "RS", niche: "A", ab: "B", email: "svezaskele@gmail.com", altEmail: "", phone: "", web: "svezaskele.rs", assortment: "Najam i montaža skela i prateće građevinske opreme", signal: "Direktna Gmail adresa za upite i rezervacije", greeting: "Poštovani,", customHook: "Kada upiti za najam skela stižu na telefon i mejl za nedelje unapred, ručno preračunavanje koliko je opreme ostalo slobodno u magacinu troši vreme i nosi rizik greške." },
+      { id: "I13", name: "All Energy", city: "Niš / južna Srbija", country: "RS", niche: "A", ab: "A", email: "office@allenergy.rs", altEmail: "", phone: "", web: "allenergy.rs", assortment: "Isušivači vlage, agregati, ventilatori i kaloriferi", signal: "Sezonski skok potražnje za isušivačima i grejačima", greeting: "Poštovani,", customHook: "U sezoni kada svi traže isušivače vlage i kalorifere u isto vreme, najvažnije je znati tačan datum povraćaja svake mašine i imati spreman revers sa depozitom." },
+      { id: "I14", name: "AgregatRent", city: "Beograd / Srbija", country: "RS", niche: "A", ab: "B", email: "komercijala@agregatrent.rs", altEmail: "", phone: "", web: "agregatrent.rs", assortment: "Dizel agregati od 30 do 700 kVA za gradilišta i događaje", signal: "Skupa serijska oprema sa obaveznim servisnim dnevnikom", greeting: "Poštovani,", customHook: "Kod skupih dizel agregata gde jedan zastoj ili propušten servis skupo košta, evidencija svakog pojedinačnog agregata sa reversom i stanjem pri predaji daje potpunu sigurnost." },
+      { id: "I15", name: "Gama Izvođači", city: "Beograd / Kruševac", country: "RS", niche: "A", ab: "A", email: "office@gamaizvodjaci.rs", altEmail: "", phone: "", web: "gamaizvodjaci.rs", assortment: "Isušivači vlage i električni agregati za najam", signal: "Najam između više gradova (BG i Kruševac)", greeting: "Poštovani,", customHook: "Kada se isušivači i agregati izdaju klijentima u više gradova, centralni pregled na telefonu pokazuje ko je uzeo koju mašinu i kome ističe rok najma." },
+      { id: "I16", name: "Mol Elektrik", city: "Beograd / Novi Sad", country: "RS", niche: "A", ab: "B", email: "isusivanjezidova@gmail.com", altEmail: "", phone: "", web: "isusivanjezidova.rs", assortment: "Trotec industrijski isušivači vlage i ventilatori", signal: "Višenedeljni najam po više komada na objektima", greeting: "Poštovani,", customHook: "Kod iznajmljivanja Trotec isušivača vlage na više dana i nedelja, brz revers sa slikom stanja i automatski podsetnik za povraćaj čuvaju i opremu i vreme." },
+      { id: "I17", name: "Novi Bauman", city: "Novi Sad / Vojvodina", country: "RS", niche: "A", ab: "A", email: "office@bauman021.rs", altEmail: "", phone: "", web: "bauman021.rs", assortment: "Elektro i dizel agregati za gradilišta", signal: "Regionalni B2B najam agregata", greeting: "Poštovani,", customHook: "Za regionalno iznajmljivanje agregata firmama na terenu, čist PDF revers i praćenje servisnih intervala po serijskom broju uklanjaju papire sa pulta." },
+      { id: "I18", name: "EuroRental", city: "Ub / Srbija", country: "RS", niche: "A", ab: "B", email: "eurorentalub@gmail.com", altEmail: "", phone: "", web: "eurorental.rs", assortment: "Dizel agregati i građevinski kontejneri", signal: "Dugoročni i kratkoročni najam opreme", greeting: "Poštovani,", customHook: "Kada se istovremeno prate i agregati i kontejneri na različitim lokacijama, jednostavna pregledna tabela po datumu daje Vam kontrolu sa telefona bez složenih sistema." },
+      { id: "I19", name: "Agregati.rs", city: "Srbija", country: "RS", niche: "A", ab: "A", email: "office@agregati.rs", altEmail: "", phone: "", web: "agregati.rs", assortment: "Servis, prodaja i iznajmljivanje agregata", signal: "Servis i najam agregata na jednom mestu", greeting: "Poštovani,", customHook: "Pošto uz najam radite i servis agregata, važno je da se mašina jednim klikom prebaci u status servisa kako je niko na pultu ne bi greškom izdao dok je na proveri." },
+      { id: "I20", name: "ProTool Rental", city: "Sarajevo", country: "BiH", niche: "A", ab: "B", email: "info@protoolrental.ba", altEmail: "", phone: "", web: "protoolrental.ba", assortment: "Profesionalni aku alat, generatori i građevinska oprema", signal: "Bosna i Hercegovina (podrška za KM naplatu)", greeting: "Poštovani,", customHook: "Primetili smo da ProTool Rental izdaje profesionalni alat i generatore u Sarajevu, gde je u jutarnjoj gužvi presudno da revers i depozit u KM budu zavedeni za 15 sekundi." },
+
+      { id: "I21", name: "Sve za proslave", city: "Beograd (Surčin)", country: "RS", niche: "B", ab: "A", email: "info@svezaproslave.rs", altEmail: "", phone: "063/235-518, 063/112-7099", web: "svezaproslave.rs", assortment: "Šatori, pagode, stolovi, Tiffany stolice i catering oprema", signal: "Veliki količinski inventar za vikend svadbe i proslave", greeting: "Poštovani,", customHook: "Za firmu koja izdaje šatore, stolove i stotine Tiffany stolica za vikend proslave, najvažnije je u sekundi videti koliko je tačno komada slobodno za određenu subotu bez lepljenja QR koda na svaku stolicu." },
+      { id: "I22", name: "Rentify", city: "Beograd / Novi Sad", country: "RS", niche: "B", ab: "B", email: "info@rentify.rs", altEmail: "", phone: "", web: "rentify.rs", assortment: "Tiffany i barske stolice, banket stolovi, šatori i paviljoni", signal: "Isporuke u BG i NS za vikend događaje", greeting: "Poštovani,", customHook: "Kada istovremeno spremate stolice, stolove i paviljone za više događaja u Beogradu i Novom Sadu, ručno sabiranje slobodnog stanja u Excelu za buduće vikende nosi stalni rizik dupliranja." },
+      { id: "I23", name: "Kikko Rent", city: "Beograd / Smederevo", country: "RS", niche: "B", ab: "A", email: "kikko.rent@gmail.com", altEmail: "", phone: "+381 65 616 3935", web: "iznajmljivanjestolovastolica.rs", assortment: "Stolice, stolovi, pagode, šatori, rashladne vitrine i posuđe", signal: "Kombinacija stolica na komad i rashladnih vitrina/šatora", greeting: "Poštovani,", customHook: "Pošto Kikko Rent kombinuje grupnu opremu (stolove, stolice, posuđe) i krupne komade poput šatora i rashladnih vitrina, sistem mora bez muke da prati oba tipa u jednom kalendaru." },
+      { id: "I24", name: "BG Eventify", city: "Beograd", country: "RS", niche: "B", ab: "B", email: "event@office2go.rs", altEmail: "", phone: "", web: "bgeventify.rs", assortment: "Pagode, easy-up šatori, pivski setovi, barski stolovi i stolice", signal: "Brzo izdavanje šatora i pivskih setova", greeting: "Poštovani,", customHook: "Kod izdavanja pivskih setova, barskih stolova i pagoda firmama i organizatorima, gotov revers sa stanjem opreme i kalendar po datumu štede sate svake nedelje." },
+      { id: "I25", name: "Party Rental Hub", city: "Beograd (Zemun)", country: "RS", niche: "B", ab: "A", email: "info@partyrentalhub.net", altEmail: "", phone: "", web: "partyrentalhub.net", assortment: "Pagoda šatori 5x5m, stolovi, stolice, ležaljke i suncobrani", signal: "Event inventar sa magacinom u Zemunu", greeting: "Poštovani,", customHook: "Kada dekorateri i organizatori pitaju da li imate slobodno 120 stolica i dve pagode za naredni vikend, odgovor sa telefona za 5 sekundi direktno zatvara posao." },
+      { id: "I26", name: "Event Service", city: "Beograd / Srbija", country: "RS", niche: "B", ab: "B", email: "info@eventservice.rs", altEmail: "eventservicebg@gmail.com", phone: "", web: "eventservice.rs", assortment: "Šatori, pagode, nameštaj, čaše, tanjiri, escajg i grejanje", signal: "Veliki broj sitnih stavki i velikih šatora", greeting: "Poštovani,", customHook: "Kada na jednom događaju ide i veliki šator i 300 kompleta posuđa i stolica, brz pregled slobodnog lagera i PDF revers za preuzimanje sprečavaju manjak pri povraćaju." },
+      { id: "I27", name: "Profesionalni Šatori", city: "Beograd / Srbija", country: "RS", niche: "B", ab: "A", email: "info@profesionalnisatori.com", altEmail: "", phone: "", web: "profesionalnisatori.rs", assortment: "Beli, providni i magacinski šatori i pagode", signal: "Rezervacije velikih šatora mesecima unapred", greeting: "Poštovani,", customHook: "Za rezervacije svadbenih i magacinskih šatora mesecima unapred, jasan kalendar dostupnosti po dimenziji i serijskom kompletu uklanja svaku šansu za preklapanje." },
+      { id: "I28", name: "Event Nameštaj", city: "Beograd", country: "RS", niche: "B", ab: "B", email: "info@eventnamestaj.rs", altEmail: "", phone: "", web: "eventnamestaj.rs", assortment: "Barski stolovi, Tiffany stolice, banket stolovi i paviljoni", signal: "Fokus na event nameštaj po količini", greeting: "Poštovani,", customHook: "Za izdavanje barskih stolova i Tiffany stolica na količinu bez lepljenja kodova na svaku stolicu, dovoljno je da upišete ukupan broj na lageru i sistem sam odbija zauzeto za vikend." },
+      { id: "I29", name: "Event Rentals", city: "Pećinci / Srbija", country: "RS", niche: "B", ab: "A", email: "eventrentals@gmail.com", altEmail: "", phone: "", web: "eventrentals.rs", assortment: "Šatori, pagode, stolovi, stolice, tekstil i posuđe", signal: "Dostava širom Srbije i praćenje povraćaja posle vikenda", greeting: "Poštovani,", customHook: "Ponedeljkom posle svadbenog vikenda najteže je proveriti šta je ostalo kod dekoratera ili kupca, pa automatski revers i podsetnik za povraćaj čuvaju inventar." },
+      { id: "I30", name: "iD Event", city: "Beograd", country: "RS", niche: "B", ab: "B", email: "info@idevent.rs", altEmail: "", phone: "", web: "idevent.rs", assortment: "Stolice, stolovi, čaše, tanjiri, escajg i dekoracija", signal: "Proslave i korporativni događaji u Beogradu", greeting: "Poštovani,", customHook: "Kada više različitih događaja u istom vikendu deli sličan inventar stolica i posuđa, brz uvid u slobodne količine na telefonu štedi vreme i uklanja greške." },
+      { id: "I31", name: "SM Event", city: "Beograd (Kaluđerica)", country: "RS", niche: "B", ab: "A", email: "smeventinfo@gmail.com", altEmail: "", phone: "063/877-17-27", web: "smevent.rs", assortment: "Profesionalna rasveta, ozvučenje RCF/Dynacord, šatori i inventar", signal: "Skupa audio i rasvetna tehnika sa serijskim praćenjem", greeting: "Poštovani,", customHook: "Pošto pored šatora i stolova izdajete i skupu RCF i Dynacord audio tehniku, korisno je imati sliku stanja pre izdavanja i evidenciju depozita u jednom kliku." },
+      { id: "I32", name: "Ozvučenja.com", city: "Beograd", country: "RS", niche: "B", ab: "B", email: "iznajmljivanje@ozvucenja.com", altEmail: "", phone: "063/340-300", web: "ozvucenja.com", assortment: "Profesionalno ozvučenje i rasveta za proslave i konferencije", signal: "Kratkoročni vikend najam ozvučenja uz depozit", greeting: "Poštovani,", customHook: "Kod čestog vikend izdavanja zvučnika, mikseta i rasvete, pult revers za 15 sekundi sa spiskom kablova i depozitom rešava brzu predaju opreme." },
+      { id: "I33", name: "Türker d.o.o.", city: "Gradačac", country: "BiH", niche: "B", ab: "A", email: "turker.bih@gmail.com", altEmail: "", phone: "+387 60 35 63 477", web: "turkerdoo.online", assortment: "Šatori za svadbe, proslave, sajmove i poslovne evente", signal: "Bosna i Hercegovina (naplata u KM, veliki šatori)", greeting: "Poštovani,", customHook: "Primetili smo da Türker d.o.o. izdaje šatore za svadbe i sajmove širom BiH, gde pregledan kalendar zauzeća i brzi revers u KM olakšavaju planiranje cele sezone." },
+      { id: "I34", name: "Šatori BH", city: "Sarajevo", country: "BiH", niche: "B", ab: "B", email: "info@balondekor.ba", altEmail: "", phone: "", web: "satoribh.ba", assortment: "Šatori, pagode, stolovi, stolice i rasveta za događaje", signal: "Bosna i Hercegovina (kombinacija pagoda i stolica)", greeting: "Poštovani,", customHook: "Za organizaciju šatora, pagoda, stolova i stolica u Sarajevu, praćenje koliko je opreme slobodno za određeni datum bez sveske i Excela štedi sate rada." },
+      { id: "I35", name: "Šatori Sabljić", city: "Hercegovina", country: "BiH", niche: "B", ab: "A", email: "iko.sabljic@tel.net.ba", altEmail: "", phone: "+387 63 874 744", web: "satori-sabljic.com", assortment: "Ekskluzivni šatori i prateća oprema za vjenčanja", signal: "Bosna i Hercegovina (teren i vikend rezervacije)", greeting: "Poštovani,", customHook: "Kada se ekskluzivni šatori i prateća oprema rezervišu mesecima unapred, jedan klik na telefonu pokazuje šta je slobodno bez vraćanja u kancelariju." },
+
+      { id: "I36", name: "Ski rental Passage", city: "Jahorina", country: "BiH", niche: "C", ab: "A", email: "info@skirental-jahorina.com", altEmail: "", phone: "", web: "skirental-jahorina.com", assortment: "Skije, pancerice, snoubordi i ski kacige", signal: "Jahorina (jutarnji pult u rukavicama, naplata u KM)", greeting: "Poštovani,", customHook: "Ujutru u 09:00 na Jahorini kada stoji red skijaša, radnik na pultu nema vremena za 12 klikova: skeniranje skija, unos imena i klik za revers mora trajati do 15 sekundi." },
+      { id: "I37", name: "Jahorina Info Rental", city: "Jahorina", country: "BiH", niche: "C", ab: "B", email: "jahorinainfo@jahorina.co.rs", altEmail: "", phone: "", web: "jahorinainfo.com", assortment: "Ski i snoubord oprema na Jahorini", signal: "Sezonski ski pult sa brzom rotacijom opreme", greeting: "Poštovani,", customHook: "Kada skijaši vraćaju opremu uveče i odmah uzimaju novu za sutradan, pregledan status svake skije i servisne napomene u KM valuti uklanjaju gužvu." },
+      { id: "I38", name: "Jahorina Prestige", city: "Jahorina", country: "BiH", niche: "C", ab: "A", email: "info@jahorinaprestige.com", altEmail: "", phone: "", web: "jahorina.live", assortment: "Ski oprema, škole skijanja i najam", signal: "Jahorina (grupe i individualni skijaši)", greeting: "Poštovani,", customHook: "Za kombinaciju individualnih skijaša i grupa iz ski škole, sistem razdvaja serijske skije sa QR kodom od kaciga i štapova koji se prate na količinu." },
+      { id: "I39", name: "SkiBi", city: "Jahorina / Bjelašnica", country: "BiH", niche: "C", ab: "B", email: "info@skibi.ba", altEmail: "", phone: "", web: "skibi.ba", assortment: "Ski i outdoor oprema na Jahorini i Bjelašnici", signal: "Dva ski centra u BiH, naplata u KM", greeting: "Poštovani,", customHook: "Na dve planine istovremeno najlakše je kada je evidencija izdate opreme i depozita u KM dostupna u svakom trenutku na telefonu bez pisanja na papiru." },
+      { id: "I40", name: "Ski rent KOP", city: "Kopaonik", country: "RS", niche: "C", ab: "A", email: "skirentkop@gmail.com", altEmail: "", phone: "", web: "skirentkop.rs", assortment: "Skije, snoubordi, pancerice i oprema na Kopaoniku", signal: "Kopaonik (visok pritisak na pultu u piku sezone)", greeting: "Poštovani,", customHook: "U piku sezone na Kopaoniku kada radnici na pultu rade pod pritiskom, brz QR sken i revers za 15 sekundi sa fotografijom stanja čuvaju i vreme i opremu." },
+
+      { id: "I41", name: "Kamera Rental", city: "Beograd", country: "RS", niche: "D", ab: "A", email: "info@kamerarental.rs", altEmail: "", phone: "", web: "kamerarental.rs", assortment: "Cinema kamere, objektivi, dronovi i rasveta", signal: "Skupa foto/video oprema sa obaveznim reversima", greeting: "Poštovani,", customHook: "Kod iznajmljivanja kamera i objektiva produkcijama, obavezan PDF revers sa serijskim brojevima, spiskom baterija i slikom stanja pre snimanja rešava sporove pri povraćaju." },
+      { id: "I42", name: "Prezenta", city: "Beograd", country: "RS", niche: "D", ab: "B", email: "info@prezenta.rs", altEmail: "", phone: "", web: "iznajmljivanjeprojektora.rs", assortment: "Projektori, platna, AV i prezentaciona oprema", signal: "B2B najam AV opreme za događaje i konferencije", greeting: "Poštovani,", customHook: "Za konferencijski najam projektora i AV opreme po datumu, jasan kalendar zauzeća i gotov revers za firmu ubrzavaju pripremu svakog događaja." },
+      { id: "I43", name: "Live Video Produkcija", city: "Beograd", country: "RS", niche: "D", ab: "A", email: "info@livevideo.rs", altEmail: "", phone: "", web: "livevideo.rs", assortment: "Video miksete, kamere, rasveta i oprema za prenose", signal: "Terenski najam opreme za prenose", greeting: "Poštovani,", customHook: "Kada se oprema za prenose izdaje po projektima i danima, tačna evidencija serijskih jedinica i kablova na reversu sprečava da nešto ostane na terenu." },
+      { id: "I44", name: "Ivanova oprema", city: "Beograd", country: "RS", niche: "D", ab: "B", email: "stepanovic.ivan@gmail.com", altEmail: "", phone: "", web: "ivanovaoprema.io", assortment: "Kamere, objektivi, mikrofoni i studijska rasveta", signal: "Direktan foto/video rental u Beogradu", greeting: "Poštovani Ivane,", customHook: "Za brz foto i video rental gde se oprema često preuzima ujutru pre snimanja, jednostavan kalendar slobodnih termina i revers na klik štede vreme." }
+    ];
+
+    const DEFAULT_SIGNATURE = {
+      name: "Mišo Aleksić",
+      phone: "",
+      project: "Izdaj",
+      email: "",
+      demoLink: ""
+    };
+
+    let activeNiche = "PRIORITY";
+    let activeFilter = "ready";
+    let activeCopiedId = null;
+    let pendingConfirmFn = null;
+    let store = loadStore();
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            records: parsed.records || {},
+            customContacts: Array.isArray(parsed.customContacts) ? parsed.customContacts : [],
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            signature: Object.assign({}, DEFAULT_SIGNATURE, parsed.signature || {})
+          };
+        }
+      } catch (e) {}
+      return {
+        records: {},
+        customContacts: [],
+        logs: [],
+        signature: Object.assign({}, DEFAULT_SIGNATURE)
+      };
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function getAllContacts() {
+      return BASE_CONTACTS.concat(store.customContacts || []);
+    }
+
+    function formatSignatureBlock() {
+      const sig = store.signature || DEFAULT_SIGNATURE;
+      const lines = [sig.name || "Mišo Aleksić"];
+      if (sig.project) lines.push(`${sig.project} • softver za izdavanje i evidenciju opreme`);
+      if (sig.email) lines.push(sig.email);
+      if (sig.phone) lines.push(`Tel: ${sig.phone}`);
+      if (sig.demoLink) lines.push(`Kratak primer za Vašu radnju: ${sig.demoLink}`);
+      return lines.join("\n");
+    }
+
+    function applySignature(text) {
+      return String(text || "").replace(/\{\{POTPIS\}\}/g, formatSignatureBlock());
+    }
+
+    function getPricingPhrase(c) {
+      if (c.country === "BiH") {
+        return "57 do 96 KM mesečno (lokalna naplata u KM, bez deviznih troškova)";
+      }
+      return "3.400 do 5.700 RSD mesečno";
+    }
+
+    function buildDefaultEmail(c, templateKind) {
+      const niche = NICHES[c.niche] || NICHES.A;
+      const greet = c.greeting || "Poštovani,";
+      const hook = c.customHook || `Za ${c.name}, praćenje slobodne opreme i reversa u gužvi često oduzima mnogo vremena.`;
+      const pricing = getPricingPhrase(c);
+
+      if (templateKind === "second") {
+        return {
+          subject: `Podsetnik: evidencija opreme i reversi za ${c.name}`,
+          body:
+            `${greet}\n\n` +
+            `Samo kratko da proverim da naš prethodni email za ${c.name} nije promakao u dnevnoj gužvi.\n\n` +
+            `Pravimo jednostavan domaći program Izdaj za rentale opreme: prati ${niche.modeHint}, omogućava štampu QR nalepnica i njihovo skeniranje običnom kamerom telefona unutar same aplikacije (bez posebnog skenera), sprečava dupla izdavanja za isti vikend i završava revers sa slikom stanja i depozitom za 15 sekundi (cena posle probe je ${pricing}).\n\n` +
+            `Ako želite, mogu da Vam pošaljem kratak primer za Vašu radnju ili da se čujemo na 2 minuta. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.\n\n` +
+            `Srdačan pozdrav,\n{{POTPIS}}`
+        };
+      }
+
+      if (templateKind === "reply_primer") {
+        return {
+          subject: `Re: Kratak primer na telefonu • ${c.name}`,
+          body:
+            `${greet}\n\n` +
+            `Hvala puno na odgovoru!\n\n` +
+            `Da Vam ne bih oduzimao vreme dugim objašnjenjima, mogu da Vam pokažem uživo kako izgleda na telefonu za Vaš tip opreme (${c.assortment}):\n` +
+            `• Kalendar koliko je tačno komada slobodno na izabrani datum.\n` +
+            `• Skeniranje QR nalepnica kamerom telefona unutar same aplikacije (bez posebnih skenera) ili brz unos količine, slika stanja i depozit za najviše 15 sekundi.\n` +
+            `• Gotov PDF revers i podsetnik za povraćaj bez skupe ERP integracije.\n\n` +
+            `Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da Vam pošaljem link ovde na email ili da se čujemo kratko telefonom?\n\n` +
+            `Srdačan pozdrav,\n{{POTPIS}}`
+        };
+      }
+
+      if (templateKind === "thanks") {
+        return {
+          subject: `Hvala na odgovoru • ${c.name}`,
+          body:
+            `${greet}\n\n` +
+            `Hvala puno na izdvojenom vremenu i iskrenom odgovoru! Želim ekipi iz ${c.name} uspešan rad i punu sezonu.\n\n` +
+            `Ako Vam u budućnosti zatreba jednostavna domaća aplikacija za kalendar opreme i brze reverse, slobodno se javite na ovaj email.\n\n` +
+            `Srdačan pozdrav,\n{{POTPIS}}`
+        };
+      }
+
+      if (c.ab === "A") {
+        return {
+          subject: `Pitanje oko evidencije opreme i reversa (${c.name})`,
+          body:
+            `${greet}\n\n` +
+            `${hook}\n\n` +
+            `Zato razvijamo domaći program Izdaj za rentale opreme:\n` +
+            `• Razdvaja ${niche.modeHint} (QR nalepnice štampate iz aplikacije i skenirate običnom kamerom telefona unutar same aplikacije, bez posebnog skenera i bez instalacije).\n` +
+            `• Samo izdavanje traje najviše 15 sekundi (skeniranje kamerom telefona ili izbor količine, kupac, opciona slika stanja i depozit).\n` +
+            `• Automatski čuva PDF revers i sprečava preklapanje termina vikendom.\n\n` +
+            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu (planirana cena je ${pricing}). Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?\n\n` +
+            `Srdačan pozdrav,\n{{POTPIS}}`
+        };
+      }
+
+      return {
+        subject: `Da više nikada ne jurite ko nije vratio opremu (${c.name})`,
+        body:
+          `${greet}\n\n` +
+          `${hook}\n\n` +
+          `Pravimo jednostavan alat Izdaj koji menja svesku i Excel bez komplikovanih ERP sistema:\n` +
+          `• Odvojen prikaz za grupnu opremu na količinu i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona direktno unutar same aplikacije (bez dodatnog hardvera).\n` +
+          `• Na telefonu odmah vidite koliko komada je slobodno za određeni datum i ko kasni sa vraćanjem.\n` +
+          `• Izdavanje sa slikom oštećenja, depozitom i gotovim PDF reversom završava se za 15 sekundi.\n\n` +
+          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${pricing}). Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?\n\n` +
+          `Srdačan pozdrav,\n{{POTPIS}}`
+      };
+    }
+
+    function getRecord(c) {
+      const saved = (store.records && store.records[c.id]) || {};
+      const def = buildDefaultEmail(c, "first");
+      return {
+        status: saved.status !== undefined ? saved.status : (c.defaultStatus || "ready"),
+        date: saved.date !== undefined ? saved.date : "",
+        note: saved.note !== undefined ? saved.note : "",
+        subject: saved.subject !== undefined ? saved.subject : def.subject,
+        body: saved.body !== undefined ? saved.body : def.body
+      };
+    }
+
+    function updateRecord(id, patch) {
+      store.records[id] = Object.assign({}, store.records[id] || {}, patch);
+      saveStore();
+      renderAllMeta();
+    }
+
+    function addLog(actionText, firmId, firmName) {
+      const now = new Date();
+      const stamp = `${String(now.getDate()).padStart(2, "0")}.${String(now.getMonth() + 1).padStart(2, "0")}. ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      store.logs.unshift({
+        time: stamp,
+        id: firmId || "SISTEM",
+        firm: firmName || "",
+        action: actionText
+      });
+      if (store.logs.length > 200) store.logs.length = 200;
+      saveStore();
+      renderLogList();
+    }
+
+    function todayStamp() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
+    }
+
+    function parseSrDateDaysAgo(dateStr) {
+      const m = String(dateStr || "").trim().match(/^(\d{1,2})\.(\d{1,2})\.?$/);
+      if (!m) return -1;
+      const day = Number(m[1]);
+      const month = Number(m[2]);
+      if (!day || !month) return -1;
+      const now = new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let d = new Date(now.getFullYear(), month - 1, day);
+      if ((d - todayMid) / 86400000 > 30) {
+        d = new Date(now.getFullYear() - 1, month - 1, day);
+      }
+      return Math.floor((todayMid - d) / 86400000);
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(label);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(label);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function countMatchesStatus(rec, key) {
+      if (key === "all") return true;
+      if (key === "ready") return rec.status === "ready";
+      if (key === "followup_due") return rec.status === "sent_1" && parseSrDateDaysAgo(rec.date) >= 3;
+      if (key === "interested") return ["replied", "interested", "example_sent", "pilot"].includes(rec.status);
+      if (key === "sent") return ["sent_1", "sent_2", "called"].includes(rec.status);
+      if (key === "closed") return ["declined", "bounced", "skipped"].includes(rec.status);
+      return true;
+    }
+
+    function setActiveCopiedRow(id) {
+      activeCopiedId = id || null;
+      document.querySelectorAll("tr.contact-row").forEach((row) => {
+        const btn = row.querySelector(".email-btn");
+        const isTarget = activeCopiedId && row.dataset.id === activeCopiedId;
+        row.classList.toggle("copied-focus", Boolean(isTarget));
+        if (btn && row.dataset.email) {
+          btn.textContent = isTarget ? `✓ ${row.dataset.email}` : row.dataset.email;
+        }
+      });
+    }
+
+    function renderKpisAndHeader() {
+      const contacts = getAllContacts();
+      const recs = contacts.map((c) => ({ c, rec: getRecord(c) }));
+
+      const total = recs.length;
+      const readyCount = recs.filter((x) => x.rec.status === "ready").length;
+      const sentOnlyCount = recs.filter((x) => ["sent_1", "sent_2", "called"].includes(x.rec.status)).length;
+      const dueCount = recs.filter((x) => countMatchesStatus(x.rec, "followup_due")).length;
+      const interestedCount = recs.filter((x) => countMatchesStatus(x.rec, "interested")).length;
+      const pilotCount = recs.filter((x) => x.rec.status === "pilot").length;
+      const totalContacted = recs.filter((x) => x.rec.status !== "ready" && x.rec.status !== "skipped").length;
+      const replyRate = totalContacted > 0 ? Math.round((interestedCount / totalContacted) * 100) : 0;
+      const goPct = Math.min(100, Math.round((pilotCount / 5) * 100));
+
+      document.getElementById("headerSubtitle").innerHTML =
+        `Ukupno <strong>${total} rentala</strong> (RS i BiH) • <strong>${readyCount} za slanje</strong> • <strong>${sentOnlyCount} kontaktirano</strong> • <strong>${interestedCount} zainteresovanih</strong> • GO cilj: <strong>${pilotCount} / 5 pilota</strong>`;
+
+      const kpiGrid = document.getElementById("kpiGrid");
+      kpiGrid.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Ukupno rentala</div>
+          <div class="kpi-val">${total}</div>
+          <div class="kpi-sub">Alati, event, ski i foto (RS + BiH)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Spremno za 1. kontakt</div>
+          <div class="kpi-val">${readyCount}</div>
+          <div class="kpi-sub">Čeka poziv ili email</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Poslato / Pozvano</div>
+          <div class="kpi-val">${sentOnlyCount}</div>
+          <div class="kpi-sub">Ukupno kontaktirano: ${totalContacted}</div>
+        </div>
+        <div class="kpi-card ${dueCount > 0 ? "kpi-alert" : ""}">
+          <div class="kpi-label">Follow-up (3+ dana)</div>
+          <div class="kpi-val">${dueCount}</div>
+          <div class="kpi-sub">${dueCount > 0 ? "Spremno za 2. email podsetnik" : "Nema zakasnelih za podsetnik"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Odgovorili / Zainteresovani</div>
+          <div class="kpi-val">${interestedCount}</div>
+          <div class="kpi-sub">Stopa odgovora: ${replyRate}%</div>
+        </div>
+        <div class="kpi-card kpi-go">
+          <div class="kpi-label">GO cilj (Pilot rentali)</div>
+          <div class="kpi-val">${pilotCount} / 5</div>
+          <div class="progress-track"><div class="progress-fill" style="width:${goPct}%"></div></div>
+          <div class="kpi-sub">Faza 1 uslov: 3 do 5 pilota</div>
+        </div>
+      `;
+    }
+
+    function matchesActiveNiche(c) {
+      if (activeNiche === "ALL") return true;
+      if (activeNiche === "PRIORITY") return c.niche === "A" || c.niche === "B";
+      return c.niche === activeNiche;
+    }
+
+    function renderNicheAndAbBar() {
+      const contacts = getAllContacts();
+      const nichePills = document.getElementById("nichePills");
+      nichePills.innerHTML = "";
+
+      const prioList = contacts.filter((c) => c.niche === "A" || c.niche === "B");
+      const prioReady = prioList.filter((c) => getRecord(c).status === "ready").length;
+      const prioBtn = document.createElement("button");
+      prioBtn.type = "button";
+      prioBtn.className = "pill pill-green" + (activeNiche === "PRIORITY" ? " active" : "");
+      prioBtn.innerHTML = `★ Prvi talas: Alati + Event <span class="pill-count">${prioReady}/${prioList.length}</span>`;
+      prioBtn.addEventListener("click", () => {
+        activeNiche = "PRIORITY";
+        renderNicheAndAbBar();
+        renderStats();
+        renderTable();
+      });
+      nichePills.appendChild(prioBtn);
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "pill pill-green" + (activeNiche === "ALL" ? " active" : "");
+      allBtn.innerHTML = `Sve niše <span class="pill-count">${contacts.length}</span>`;
+      allBtn.addEventListener("click", () => {
+        activeNiche = "ALL";
+        renderNicheAndAbBar();
+        renderStats();
+        renderTable();
+      });
+      nichePills.appendChild(allBtn);
+
+      Object.values(NICHES).forEach((n) => {
+        const list = contacts.filter((c) => c.niche === n.code);
+        const sent = list.filter((c) => {
+          const st = getRecord(c).status;
+          return st !== "ready" && st !== "skipped";
+        }).length;
+        const intr = list.filter((c) => countMatchesStatus(getRecord(c), "interested")).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill pill-green" + (activeNiche === n.code ? " active" : "");
+        btn.innerHTML = `${n.label} <span class="pill-count">${sent}/${list.length}${intr ? ` • ${intr}★` : ""}</span>`;
+        btn.addEventListener("click", () => {
+          activeNiche = n.code;
+          renderNicheAndAbBar();
+          renderStats();
+          renderTable();
+        });
+        nichePills.appendChild(btn);
+      });
+
+      const aContacts = contacts.filter((c) => c.ab === "A");
+      const bContacts = contacts.filter((c) => c.ab === "B");
+      const aSent = aContacts.filter((c) => getRecord(c).status !== "ready" && getRecord(c).status !== "skipped").length;
+      const bSent = bContacts.filter((c) => getRecord(c).status !== "ready" && getRecord(c).status !== "skipped").length;
+      const aRep = aContacts.filter((c) => countMatchesStatus(getRecord(c), "interested")).length;
+      const bRep = bContacts.filter((c) => countMatchesStatus(getRecord(c), "interested")).length;
+
+      document.getElementById("abSummary").innerHTML = `
+        <span class="ab-chip a">A • KRATKA: ${aSent}/${aContacts.length} • ${aRep} odg.</span>
+        <span class="ab-chip b">B • DIREKTNA: ${bSent}/${bContacts.length} • ${bRep} odg.</span>
+      `;
+    }
+
+    function renderStats() {
+      const contacts = getAllContacts().filter(matchesActiveNiche);
+      const container = document.getElementById("stats");
+      container.innerHTML = "";
+
+      FILTER_DEFS.forEach((f) => {
+        const count = contacts.filter((c) => countMatchesStatus(getRecord(c), f.key)).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeFilter === f.key ? " active" : "");
+        btn.innerHTML = `${f.label} <span class="pill-count">${count}</span>`;
+        btn.addEventListener("click", () => {
+          activeFilter = f.key;
+          renderStats();
+          renderTable();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLogList() {
+      const listEl = document.getElementById("logList");
+      if (!store.logs.length) {
+        listEl.innerHTML = `<div class="empty" style="padding:14px;">Još uvek nema zabeleženih akcija.</div>`;
+        return;
+      }
+      listEl.innerHTML = store.logs
+        .map((item) => `
+          <div class="log-item">
+            <span class="log-time">${escapeHtml(item.time)}</span>
+            <strong>${escapeHtml(item.id)}${item.firm ? ` • ${escapeHtml(item.firm)}` : ""}</strong>
+            <span>${escapeHtml(item.action)}</span>
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderAllMeta() {
+      renderKpisAndHeader();
+      renderNicheAndAbBar();
+      renderStats();
+    }
+
+    function getActionEmailPayload(c, rec, st) {
+      if (st === "sent_1") {
+        const def2 = buildDefaultEmail(c, "second");
+        return { subject: def2.subject, body: applySignature(def2.body), kind: "2. email" };
+      }
+      if (st === "replied" || st === "interested") {
+        const defR = buildDefaultEmail(c, "reply_primer");
+        return { subject: defR.subject, body: applySignature(defR.body), kind: "odgovor sa primerom" };
+      }
+      if (st === "declined") {
+        const defT = buildDefaultEmail(c, "thanks");
+        return { subject: defT.subject, body: applySignature(defT.body), kind: "zahvala" };
+      }
+      return { subject: rec.subject, body: applySignature(rec.body), kind: "1. email" };
+    }
+
+    function getPrimaryActionLabel(st) {
+      if (st === "sent_1") return "2. Kopiraj";
+      if (st === "replied" || st === "interested") return "Odgovor";
+      if (st === "declined") return "Zahvala";
+      return "Kopiraj";
+    }
+
+    function buildMailtoHref(toEmail, subject, body) {
+      return `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function buildGmailHref(toEmail, subject, body) {
+      return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = "";
+
+      const filtered = getAllContacts().filter((c) => {
+        if (!matchesActiveNiche(c)) return false;
+        const rec = getRecord(c);
+        if (!countMatchesStatus(rec, activeFilter)) return false;
+        if (!q) return true;
+        const nicheFull = (NICHES[c.niche] && NICHES[c.niche].full) || "";
+        const hay = `${c.id} ${c.name} ${c.city} ${c.country} ${c.email} ${c.altEmail || ""} ${c.phone || ""} ${c.assortment} ${c.signal} ${nicheFull} ${rec.date} ${rec.note}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (activeFilter === "followup_due") {
+        filtered.sort((a, b) => parseSrDateDaysAgo(getRecord(b).date) - parseSrDateDaysAgo(getRecord(a).date));
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">Nema firmi koje odgovaraju ovom filteru ili pretrazi.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((c) => {
+        const rec = getRecord(c);
+        const isCopied = activeCopiedId === c.id;
+        const tr = document.createElement("tr");
+        tr.className = "contact-row" + (isCopied ? " copied-focus" : "");
+        tr.dataset.id = c.id;
+        tr.dataset.email = c.email;
+
+        const webBadge = c.web
+          ? `<a class="site-link" href="https://${escapeHtml(c.web)}" target="_blank" rel="noopener noreferrer">${escapeHtml(c.web)}</a>`
+          : "";
+
+        const subChips = [];
+        if (c.altEmail) {
+          subChips.push(`<button class="mini-chip copy-sub-btn" data-val="${escapeHtml(c.altEmail)}" type="button">Alt: ${escapeHtml(c.altEmail)}</button>`);
+        }
+        if (c.phone) {
+          subChips.push(`<button class="mini-chip copy-sub-btn" data-val="${escapeHtml(c.phone)}" type="button">Tel: ${escapeHtml(c.phone)}</button>`);
+        }
+
+        tr.innerHTML = `
+          <td class="firm-cell">
+            <div class="firm-top">
+              <span class="card-id">${escapeHtml(c.id)}</span>
+              <span class="firm-name">${escapeHtml(c.name)}</span>
+              <span class="country-tag">${escapeHtml(c.country)}</span>
+              <span class="niche-tag">${escapeHtml(NICHES[c.niche] ? NICHES[c.niche].label : c.niche)}</span>
+              <span class="ab-tag ${c.ab === "A" ? "ab-a" : "ab-b"}">${c.ab === "A" ? "A • KRATKA" : "B • DIREKTNA"}</span>
+              ${webBadge}
+            </div>
+            <div class="firm-meta">${escapeHtml(c.city)} • ${escapeHtml(c.assortment)} • <em>${escapeHtml(c.signal)}</em></div>
+          </td>
+          <td>
+            <div class="contact-stack">
+              <button class="email-btn" type="button">${isCopied ? `✓ ${escapeHtml(c.email)}` : escapeHtml(c.email)}</button>
+              ${subChips.length ? `<div class="sub-copy-row">${subChips.join("")}</div>` : ""}
+            </div>
+          </td>
+          <td>
+            <select class="status-select ${rec.status}" aria-label="Status za ${escapeHtml(c.name)}">
+              ${Object.entries(STATUS_LABELS)
+                .map(([val, lbl]) => `<option value="${val}" ${rec.status === val ? "selected" : ""}>${escapeHtml(lbl)}</option>`)
+                .join("")}
+            </select>
+          </td>
+          <td>
+            <input class="date-input" type="text" placeholder="dd.mm." aria-label="Datum za ${escapeHtml(c.name)}" />
+          </td>
+          <td>
+            <input class="note-input" type="text" placeholder="Beleška..." />
+          </td>
+          <td class="actions-cell">
+            <div class="actions">
+              <button class="btn btn-primary copy-body-send-btn" type="button">${getPrimaryActionLabel(rec.status)}</button>
+              <a class="btn btn-mail open-gmail-btn" target="_blank" rel="noopener noreferrer" href="#">Gmail</a>
+              <button class="btn toggle-msg-btn" type="button">Poruka</button>
+            </div>
+          </td>
+        `;
+
+        const drawer = document.createElement("tr");
+        drawer.className = "msg-drawer";
+        drawer.hidden = true;
+        drawer.innerHTML = `
+          <td colspan="6">
+            <div class="drawer-tabs">
+              <button class="btn btn-sm tpl-btn" data-tpl="first" type="button">1. Email</button>
+              <button class="btn btn-sm btn-purple tpl-btn" data-tpl="second" type="button">2. Email (Follow-up)</button>
+              <button class="btn btn-sm btn-mail tpl-btn" data-tpl="reply_primer" type="button">Odgovor: Primer na telefonu</button>
+              <button class="btn btn-sm tpl-btn" data-tpl="thanks" type="button">Zahvala</button>
+              <button class="btn btn-sm toggle-script-btn" type="button">Skripta za poziv</button>
+            </div>
+            <div class="subject-row">
+              <span class="subject-label">Naslov:</span>
+              <input class="subject-input" type="text" />
+            </div>
+            <textarea class="msg-box" spellcheck="true"></textarea>
+            <div class="second-ping-preview" hidden>
+              <div class="second-ping-preview-title">2. Email za podsetnik (kopira se klikom na „2. Kopiraj“ kada je status Poslat 1. email):</div>
+              <pre class="second-ping-preview-text"></pre>
+            </div>
+            <div class="phone-script-box" hidden>
+              <h4>Skripta za telefonski poziv (radnim danom 10:00 do 14:30)</h4>
+              <p style="margin:0 0 6px;">„Dobar dan, zovem kratko u vezi sa jednim praktičnim pitanjem oko evidencije opreme i reversa. Pravimo jednostavnu domaću aplikaciju Izdaj za rentale opreme gde su odvojeni grupni artikli na količinu (stolice, skele) i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona unutar same aplikacije, a ceo revers sa slikom stanja i depozitom traje do 15 sekundi. Kako danas vodite zauzeće po datumima i reverse: u svesci, Excelu ili imate program?“</p>
+              <strong>4 pitanja za proveru realnosti:</strong>
+              <ol>
+                <li>Da li Vam se dešava da se rezervacije za vikend preklope ili da ne znate odmah koliko je tačno komada slobodno?</li>
+                <li>Koliko sekundi ili minuta danas traje upis kupca, depozita i pisanje reversa u radnji u jutarnjoj gužvi?</li>
+                <li>Koliko često jurite ko nije vratio opremu na vreme ili utvrđujete ko je napravio oštećenje na mašini?</li>
+                <li>Da li biste testirali besplatnu pilot probu za Vašu radnju ako je cena posle probe ${escapeHtml(getPricingPhrase(c))}?</li>
+              </ol>
+            </div>
+            <div class="drawer-foot">
+              <span>Oznaka <code>{{POTPIS}}</code> se automatski menja Vašim potpisom prilikom slanja ili kopiranja.</span>
+              <div class="drawer-foot-actions">
+                <a class="btn btn-sm open-mailto-btn" href="#">Mail klijent</a>
+                <button class="btn btn-sm copy-subj-btn" type="button">Kopiraj naslov</button>
+                <button class="btn btn-sm copy-body-btn" type="button">Kopiraj tekst</button>
+                <button class="btn btn-sm btn-ghost reset-tpl-btn" type="button">Resetuj poruku</button>
+              </div>
+            </div>
+          </td>
+        `;
+
+        const emailBtn = tr.querySelector(".email-btn");
+        const select = tr.querySelector(".status-select");
+        const dateInput = tr.querySelector(".date-input");
+        const noteInput = tr.querySelector(".note-input");
+        const copyBodySendBtn = tr.querySelector(".copy-body-send-btn");
+        const openGmailBtn = tr.querySelector(".open-gmail-btn");
+        const openMailtoBtn = drawer.querySelector(".open-mailto-btn");
+        const toggleMsgBtn = tr.querySelector(".toggle-msg-btn");
+        const subjectInput = drawer.querySelector(".subject-input");
+        const msgBox = drawer.querySelector(".msg-box");
+        const secondPingPreview = drawer.querySelector(".second-ping-preview");
+        const secondPingPreviewText = drawer.querySelector(".second-ping-preview-text");
+        const phoneScriptBox = drawer.querySelector(".phone-script-box");
+        const toggleScriptBtn = drawer.querySelector(".toggle-script-btn");
+
+        dateInput.value = rec.date;
+        noteInput.value = rec.note;
+        subjectInput.value = rec.subject;
+        msgBox.value = rec.body;
+
+        function appendNoteToken(token) {
+          const cur = (noteInput.value || "").trim();
+          if (!cur) {
+            noteInput.value = token;
+          } else if (!cur.includes(token)) {
+            noteInput.value = `${cur} • ${token}`;
+          }
+          return noteInput.value;
+        }
+
+        function syncLinksAndPreview() {
+          const st = select.value;
+          copyBodySendBtn.textContent = getPrimaryActionLabel(st);
+          const payload = getActionEmailPayload(c, { subject: subjectInput.value, body: msgBox.value }, st);
+          openGmailBtn.href = buildGmailHref(c.email, payload.subject, payload.body);
+          openMailtoBtn.href = buildMailtoHref(c.email, payload.subject, payload.body);
+
+          if (st === "sent_1") {
+            const p2 = buildDefaultEmail(c, "second");
+            secondPingPreview.hidden = false;
+            secondPingPreviewText.textContent = `Naslov: ${p2.subject}\n\n${applySignature(p2.body)}`;
+          } else {
+            secondPingPreview.hidden = true;
+            secondPingPreviewText.textContent = "";
+          }
+        }
+
+        function recordSendTransition(channelLabel) {
+          const st = select.value;
+          const stamp = todayStamp();
+          if (st === "ready") {
+            select.value = "sent_1";
+            select.className = "status-select sent_1";
+            dateInput.value = stamp;
+            updateRecord(c.id, { status: "sent_1", date: stamp });
+            addLog(`Poslat 1. email (${channelLabel})`, c.id, c.name);
+          } else if (st === "sent_1") {
+            const newNote = appendNoteToken(`2. email ${stamp}`);
+            select.value = "sent_2";
+            select.className = "status-select sent_2";
+            updateRecord(c.id, { status: "sent_2", note: newNote });
+            addLog(`Poslat 2. email (${channelLabel})`, c.id, c.name);
+          } else {
+            addLog(`Kopiran tekst (${STATUS_LABELS[st] || st})`, c.id, c.name);
+          }
+          if (activeCopiedId === c.id) setActiveCopiedRow(null);
+          syncLinksAndPreview();
+        }
+
+        syncLinksAndPreview();
+
+        emailBtn.addEventListener("click", () => {
+          setActiveCopiedRow(c.id);
+          copyText(c.email, `Email ${c.email} kopiran i označen (${c.id})`);
+        });
+
+        tr.querySelectorAll(".copy-sub-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.val || "";
+            copyText(val, `Kopirano: ${val} (${c.id})`);
+          });
+        });
+
+        select.addEventListener("change", () => {
+          const val = select.value;
+          select.className = `status-select ${val}`;
+          const patch = { status: val };
+          if (val !== "ready" && !dateInput.value.trim()) {
+            dateInput.value = todayStamp();
+            patch.date = dateInput.value;
+          }
+          updateRecord(c.id, patch);
+          addLog(`Promenjen status: ${STATUS_LABELS[val] || val}`, c.id, c.name);
+          syncLinksAndPreview();
+        });
+
+        dateInput.addEventListener("input", () => {
+          updateRecord(c.id, { date: dateInput.value });
+        });
+
+        noteInput.addEventListener("input", () => {
+          updateRecord(c.id, { note: noteInput.value });
+        });
+
+        subjectInput.addEventListener("input", () => {
+          updateRecord(c.id, { subject: subjectInput.value });
+          syncLinksAndPreview();
+        });
+
+        msgBox.addEventListener("input", () => {
+          updateRecord(c.id, { body: msgBox.value });
+          syncLinksAndPreview();
+        });
+
+        toggleMsgBtn.addEventListener("click", () => {
+          drawer.hidden = !drawer.hidden;
+          toggleMsgBtn.textContent = drawer.hidden ? "Poruka" : "Sakrij";
+        });
+
+        openGmailBtn.addEventListener("click", () => {
+          recordSendTransition("Gmail");
+        });
+
+        openMailtoBtn.addEventListener("click", () => {
+          recordSendTransition("Mail");
+        });
+
+        copyBodySendBtn.addEventListener("click", () => {
+          const prevStatus = select.value;
+          const payload = getActionEmailPayload(c, { subject: subjectInput.value, body: msgBox.value }, prevStatus);
+          const combined = `${payload.subject}\n\n${payload.body}`;
+          recordSendTransition("Kopirano");
+          const toastMsg = prevStatus === "ready"
+            ? `Naslov i tekst kopirani • Poslat 1. email (${c.id})`
+            : (prevStatus === "sent_1"
+              ? `2. naslov i tekst kopirani • Poslat 2. email (${c.id})`
+              : `Naslov i tekst (${payload.kind}) kopirani za ${c.name}`);
+          copyText(combined, toastMsg);
+        });
+
+        drawer.querySelectorAll(".tpl-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tpl = btn.dataset.tpl;
+            const built = buildDefaultEmail(c, tpl);
+            subjectInput.value = built.subject;
+            msgBox.value = built.body;
+            updateRecord(c.id, { subject: built.subject, body: built.body });
+            syncLinksAndPreview();
+            showToast(`Učitan šablon (${btn.textContent}) za ${c.id}`);
+          });
+        });
+
+        toggleScriptBtn.addEventListener("click", () => {
+          phoneScriptBox.hidden = !phoneScriptBox.hidden;
+          toggleScriptBtn.textContent = phoneScriptBox.hidden ? "Skripta za poziv" : "Sakrij skriptu";
+        });
+
+        drawer.querySelector(".copy-subj-btn").addEventListener("click", () => {
+          copyText(subjectInput.value, `Naslov emaila kopiran (${c.id})`);
+        });
+
+        drawer.querySelector(".copy-body-btn").addEventListener("click", () => {
+          copyText(applySignature(msgBox.value), `Tekst emaila kopiran (${c.id})`);
+        });
+
+        drawer.querySelector(".reset-tpl-btn").addEventListener("click", () => {
+          const built = buildDefaultEmail(c, "first");
+          subjectInput.value = built.subject;
+          msgBox.value = built.body;
+          updateRecord(c.id, { subject: built.subject, body: built.body });
+          syncLinksAndPreview();
+          showToast(`Vraćen početni šablon za ${c.id}`);
+        });
+
+        tbody.appendChild(tr);
+        tbody.appendChild(drawer);
+      });
+    }
+
+    // Confirm modal helper (replaces native confirm/alert)
+    const confirmModal = document.getElementById("confirmModal");
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMsg").textContent = msg;
+      pendingConfirmFn = onOk;
+      confirmModal.hidden = false;
+    }
+    function closeConfirmModal() {
+      confirmModal.hidden = true;
+      pendingConfirmFn = null;
+    }
+    document.getElementById("closeConfirmBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("cancelConfirmBtn").addEventListener("click", closeConfirmModal);
+    document.getElementById("okConfirmBtn").addEventListener("click", () => {
+      const fn = pendingConfirmFn;
+      closeConfirmModal();
+      if (typeof fn === "function") fn();
+    });
+
+    // Signature controls
+    const sigPanel = document.getElementById("sigPanel");
+    const sigNameInput = document.getElementById("sigNameInput");
+    const sigPhoneInput = document.getElementById("sigPhoneInput");
+    const sigProjectInput = document.getElementById("sigProjectInput");
+    const sigEmailInput = document.getElementById("sigEmailInput");
+    const sigLinkInput = document.getElementById("sigLinkInput");
+
+    function syncSigInputs() {
+      sigNameInput.value = store.signature.name || "";
+      sigPhoneInput.value = store.signature.phone || "";
+      sigProjectInput.value = store.signature.project || "";
+      sigEmailInput.value = store.signature.email || "";
+      sigLinkInput.value = store.signature.demoLink || "";
+    }
+
+    function updateSignature() {
+      store.signature = {
+        name: sigNameInput.value.trim(),
+        phone: sigPhoneInput.value.trim(),
+        project: sigProjectInput.value.trim(),
+        email: sigEmailInput.value.trim(),
+        demoLink: sigLinkInput.value.trim()
+      };
+      saveStore();
+      renderTable();
+    }
+
+    [sigNameInput, sigPhoneInput, sigProjectInput, sigEmailInput, sigLinkInput].forEach((el) => {
+      el.addEventListener("input", updateSignature);
+    });
+
+    document.getElementById("toggleSigBtn").addEventListener("click", () => {
+      sigPanel.hidden = !sigPanel.hidden;
+    });
+    document.getElementById("closeSigBtn").addEventListener("click", () => {
+      sigPanel.hidden = true;
+    });
+
+    // Activity Log controls
+    const logPanel = document.getElementById("logPanel");
+    document.getElementById("toggleLogBtn").addEventListener("click", () => {
+      logPanel.hidden = !logPanel.hidden;
+      renderLogList();
+    });
+    document.getElementById("closeLogBtn").addEventListener("click", () => {
+      logPanel.hidden = true;
+    });
+    document.getElementById("clearLogBtn").addEventListener("click", () => {
+      openConfirmModal("Obriši dnevnik", "Da li želite da obrišete dnevnik aktivnosti?", () => {
+        store.logs = [];
+        saveStore();
+        renderLogList();
+        showToast("Dnevnik aktivnosti obrisan");
+      });
+    });
+
+    // Search
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+
+    // Export Text
+    document.getElementById("exportTextBtn").addEventListener("click", () => {
+      const contacts = getAllContacts();
+      const lines = contacts.map((c) => {
+        const rec = getRecord(c);
+        const datePart = rec.date ? ` | ${rec.date}` : "";
+        const notePart = rec.note ? ` | ${rec.note}` : "";
+        return `${c.id} | ${c.name} | ${c.country} | Niša ${c.niche} | ${c.email} | ${STATUS_LABELS[rec.status] || rec.status}${datePart}${notePart}`;
+      });
+      copyText(lines.join("\n"), `Evidencija svih ${contacts.length} rentala kopirana!`);
+    });
+
+    // Download CSV with Formula Injection protection
+    function csvEscape(v) {
+      let s = String(v == null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(s)) {
+        s = "'" + s;
+      }
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    document.getElementById("downloadCsvBtn").addEventListener("click", () => {
+      const contacts = getAllContacts();
+      const header = ["ID", "Firma", "Grad", "Trziste", "Nisa", "AB", "Email", "AltEmail", "Telefon", "Sajt", "Status", "Datum", "Beleska"];
+      const rows = [header.map(csvEscape).join(",")];
+      contacts.forEach((c) => {
+        const rec = getRecord(c);
+        rows.push([
+          c.id, c.name, c.city, c.country || "RS", c.niche, c.ab, c.email, c.altEmail || "", c.phone || "", c.web || "",
+          STATUS_LABELS[rec.status] || rec.status, rec.date, rec.note
+        ].map(csvEscape).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `izdaj_outreach_${todayStamp().replace(/\./g, "-")}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV evidencija preuzeta");
+    });
+
+    // Download JSON backup
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "izdaj_outreach_backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup sačuvan");
+    });
+
+    // Import JSON backup
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      const errEl = document.getElementById("importErrorMsg");
+      errEl.hidden = true;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          store = {
+            records: parsed.records || {},
+            customContacts: Array.isArray(parsed.customContacts) ? parsed.customContacts : [],
+            logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+            signature: Object.assign({}, DEFAULT_SIGNATURE, parsed.signature || {})
+          };
+          saveStore();
+          syncSigInputs();
+          addLog("Uvezen JSON backup evidencije", "SISTEM", "");
+          renderAllMeta();
+          renderTable();
+          showToast("JSON backup uspešno uvezen");
+        } catch (err) {
+          errEl.textContent = "Neispravan JSON fajl.";
+          errEl.hidden = false;
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      e.target.value = "";
+    });
+
+    // Add Lead Modal
+    const addModal = document.getElementById("addModal");
+    const addLeadForm = document.getElementById("addLeadForm");
+    document.getElementById("addLeadBtn").addEventListener("click", () => {
+      addModal.hidden = false;
+      document.getElementById("newFirmName").focus();
+    });
+    function closeAddModal() {
+      addModal.hidden = true;
+      addLeadForm.reset();
+    }
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddModalBtn").addEventListener("click", closeAddModal);
+
+    addLeadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextNum = getAllContacts().length + 1;
+      const id = `I${String(nextNum).padStart(2, "0")}`;
+      const lead = {
+        id,
+        name: document.getElementById("newFirmName").value.trim(),
+        city: document.getElementById("newFirmCity").value.trim(),
+        country: document.getElementById("newFirmCountry").value,
+        niche: document.getElementById("newFirmNiche").value,
+        ab: document.getElementById("newFirmAb").value,
+        email: document.getElementById("newFirmEmail").value.trim(),
+        altEmail: "",
+        phone: document.getElementById("newFirmPhone").value.trim(),
+        web: document.getElementById("newFirmWeb").value.trim().replace(/^https?:\/\//i, ""),
+        assortment: document.getElementById("newFirmAssortment").value.trim(),
+        signal: document.getElementById("newFirmSignal").value.trim() || "Ručno dodato u listu",
+        greeting: "Poštovani,",
+        customHook: ""
+      };
+      store.customContacts.push(lead);
+      saveStore();
+      addLog(`Dodata nova firma (${lead.email})`, lead.id, lead.name);
+      closeAddModal();
+      activeFilter = "ready";
+      activeNiche = "ALL";
+      document.getElementById("searchInput").value = "";
+      renderAllMeta();
+      renderTable();
+      showToast(`Dodata firma ${lead.name} (${lead.id})`);
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      openConfirmModal("Reset evidencije", "Vratiti sve statuse, beleške i poruke na početno stanje?", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        store = {
+          records: {},
+          customContacts: [],
+          logs: [],
+          signature: Object.assign({}, DEFAULT_SIGNATURE)
+        };
+        syncSigInputs();
+        renderAllMeta();
+        renderTable();
+        renderLogList();
+        showToast("Evidencija vraćena na početak");
+      });
+    });
+
+    // Init
+    syncSigInputs();
+    renderAllMeta();
+    renderTable();
+    renderLogList();
+  </script>
+</body>
+</html>

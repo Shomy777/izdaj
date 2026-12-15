@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Izdaj">
+  <title>Izdaj: Izdavanje opreme, kalendar dostupnosti i brzi revers</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <script src="./data.js?v=1" defer></script>
+  <script src="./app.js?v=1" defer></script>
+</head>
+<body>
+  <div id="niche-bar" class="niche-bar">
+    <div class="niche-bar-inner">
+      <div id="niche-pills" class="niche-pills" role="tablist" aria-label="Izbor delatnosti"></div>
+      <button id="copy-link-btn" type="button" class="copy-link-btn">Kopiraj link za ovu nišu</button>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell">
+    <header class="app-header">
+      <div class="brand-block">
+        <img src="./icon.svg" alt="Izdaj" class="brand-mark">
+        <div class="brand-texts">
+          <div class="brand-top-row">
+            <span class="brand-name">Izdaj</span>
+            <span class="brand-dot" aria-hidden="true">•</span>
+            <span id="company-name-header" class="company-name-header"></span>
+          </div>
+          <div id="niche-subtitle" class="niche-subtitle"></div>
+        </div>
+      </div>
+
+      <nav class="view-switcher" role="tablist" aria-label="Glavna navigacija">
+        <button id="tab-pult-btn" type="button" class="view-switch-btn active" role="tab" aria-selected="true">Izdavanje</button>
+        <button id="tab-kalendar-btn" type="button" class="view-switch-btn" role="tab" aria-selected="false">Kalendar</button>
+        <button id="tab-reversi-btn" type="button" class="view-switch-btn" role="tab" aria-selected="false">Reversi</button>
+        <button id="tab-oprema-btn" type="button" class="view-switch-btn" role="tab" aria-selected="false">Oprema</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- POGLED 1: PULT IZDAVANJE -->
+      <section id="view-pult" aria-label="Brzi pult prijem i izdavanje">
+        <div class="pult-hero-card">
+          <div class="pult-hero-top">
+            <div>
+              <div class="pult-hero-title">Brzo izdavanje opreme</div>
+              <div class="pult-hero-sub">Skeniranje QR nalepnice kamerom telefona unutar aplikacije ili brz unos količine (do 15 sekundi)</div>
+            </div>
+            <span id="pult-timer-badge" class="timer-badge tabular">Spremno</span>
+          </div>
+          <div class="qr-row">
+            <input id="qr-scan-input" type="text" class="form-control qr-input" placeholder="Unesi QR šifru serijske opreme (npr. HLT-04)..." autocomplete="off">
+            <button id="qr-sim-btn" type="button" class="btn-secondary qr-btn">Simuliraj QR sken</button>
+          </div>
+        </div>
+
+        <div class="card date-card">
+          <div class="date-inputs-row">
+            <div class="date-field">
+              <label for="date-from" class="field-label">Preuzimanje</label>
+              <input id="date-from" type="date" class="form-control tabular">
+            </div>
+            <div class="date-field">
+              <label for="date-to" class="field-label">Povraćaj</label>
+              <input id="date-to" type="date" class="form-control tabular">
+            </div>
+            <div class="date-days-wrap">
+              <span class="field-label">Trajanje</span>
+              <div id="days-badge" class="days-badge tabular">1 dan</div>
+            </div>
+          </div>
+          <div class="preset-row" aria-label="Brzi izbor termina">
+            <button type="button" class="preset-btn" data-preset="today">Danas</button>
+            <button type="button" class="preset-btn" data-preset="weekend">Vikend (2 dana)</button>
+            <button type="button" class="preset-btn" data-preset="three">3 dana</button>
+            <button type="button" class="preset-btn" data-preset="seven">7 dana</button>
+          </div>
+        </div>
+
+        <div id="pult-error-banner" class="alert-banner hidden" role="alert"></div>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <input id="pult-search" type="search" class="search-input" placeholder="Pretraži artikal, šifru ili kategoriju..." autocomplete="off">
+            <button id="pult-search-clear" type="button" class="search-clear-btn hidden" aria-label="Obriši pretragu">×</button>
+          </div>
+          <div class="mode-pills" role="tablist" aria-label="Tip inventara">
+            <button type="button" class="mode-pill active" data-mode="all">Sve</button>
+            <button type="button" class="mode-pill" data-mode="bulk">Grupno (količina)</button>
+            <button type="button" class="mode-pill" data-mode="serial">Serijski (QR)</button>
+          </div>
+        </div>
+
+        <div id="pult-catalog" class="catalog-list" aria-live="polite"></div>
+      </section>
+
+      <!-- POGLED 2: KALENDAR DOSTUPNOSTI -->
+      <section id="view-kalendar" class="hidden" aria-label="Sedmodnevni kalendar dostupnosti">
+        <div class="card calendar-head-card">
+          <div>
+            <div class="section-title">Kalendar dostupnosti (narednih 7 dana)</div>
+            <div class="section-sub">Grupni artikli prikazuju preostalu slobodnu količinu, a serijski status primerka</div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-chip free">Slobodno</span>
+            <span class="legend-chip partial">Delimično</span>
+            <span class="legend-chip full">Zauzeto</span>
+            <span class="legend-chip service">Servis</span>
+          </div>
+        </div>
+        <div id="calendar-grid-wrap" class="calendar-grid-wrap"></div>
+      </section>
+
+      <!-- POGLED 3: REVERSI I POVRAĆAJ -->
+      <section id="view-reversi" class="hidden" aria-label="Aktivni i završeni reversi">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Aktivni reversi</div>
+            <div id="kpi-active" class="kpi-value tabular">0</div>
+          </div>
+          <div class="kpi-card kpi-warn">
+            <div class="kpi-label">Kasni povraćaj</div>
+            <div id="kpi-overdue" class="kpi-value tabular">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Depoziti u kasi</div>
+            <div id="kpi-deposits" class="kpi-value tabular">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Vrednost aktivnih</div>
+            <div id="kpi-revenue" class="kpi-value tabular">0</div>
+          </div>
+        </div>
+
+        <div class="rentals-toolbar">
+          <div class="mode-pills" role="tablist" aria-label="Filter reversa">
+            <button type="button" class="rental-filter-pill active" data-rfilter="active">Aktivni</button>
+            <button type="button" class="rental-filter-pill" data-rfilter="overdue">Kasne</button>
+            <button type="button" class="rental-filter-pill" data-rfilter="returned">Vraćeni</button>
+            <button type="button" class="rental-filter-pill" data-rfilter="all">Svi</button>
+          </div>
+          <div class="toolbar-actions">
+            <button id="export-csv-btn" type="button" class="btn-secondary">Izvezi CSV</button>
+            <button id="reset-sample-btn" type="button" class="btn-ghost-danger">Resetuj primer</button>
+          </div>
+        </div>
+
+        <div id="rentals-list" class="rentals-list"></div>
+      </section>
+
+      <!-- POGLED 4: OPREMA I SERVIS -->
+      <section id="view-oprema" class="hidden" aria-label="Upravljanje opremom i servisom">
+        <div class="rentals-toolbar">
+          <div class="search-wrap" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+            <input id="equip-search" type="search" class="search-input" placeholder="Pretraži inventar po nazivu ili šifri..." autocomplete="off">
+          </div>
+          <div class="toolbar-actions">
+            <button id="open-csv-import-btn" type="button" class="btn-secondary">Uvoz iz CSV</button>
+            <button id="open-add-equip-btn" type="button" class="btn-primary-sm">+ Dodaj opremu</button>
+          </div>
+        </div>
+
+        <div id="equipment-list" class="equipment-list"></div>
+      </section>
+    </main>
+
+    <!-- STICKY PULT BAR -->
+    <div id="pult-bar" class="cart-bar">
+      <div class="cart-bar-main">
+        <div class="cart-summary-left">
+          <div id="pult-total-display" class="cart-summary-total tabular">0 RSD</div>
+          <div id="pult-sub-display" class="cart-summary-sub tabular">Izaberite opremu za revers</div>
+        </div>
+        <button id="open-checkout-btn" type="button" class="btn-cta" disabled>Izdaj i sačuvaj revers</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BRZI PULT REVERS -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="checkout-modal-title" class="modal-title">Brzi revers</div>
+        <button id="close-checkout-btn" type="button" class="modal-close" aria-label="Zatvori">×</button>
+      </div>
+
+      <div id="checkout-form-state">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="checkout-customer-select" class="form-label">Stalni kupac (brz izbor) ili novi unos</label>
+            <select id="checkout-customer-select" class="form-control"></select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="checkout-name" class="form-label">Ime i prezime / firma *</label>
+              <input id="checkout-name" type="text" class="form-control" placeholder="Marko Petrović">
+            </div>
+            <div class="form-group">
+              <label for="checkout-phone" class="form-label">Telefon *</label>
+              <input id="checkout-phone" type="tel" class="form-control tabular" placeholder="064/123-45-67">
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="checkout-deposit" class="form-label">Depozit (<span id="checkout-currency-lbl">RSD</span>)</label>
+              <input id="checkout-deposit" type="number" min="0" step="10" class="form-control tabular">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fotografija stanja opreme</label>
+              <button id="toggle-damage-photo-btn" type="button" class="btn-secondary full-btn">Priloži sliku stanja</button>
+            </div>
+          </div>
+
+          <div class="consent-box">
+            <label class="consent-row">
+              <input id="doc-consent-checkbox" type="checkbox">
+              <span>Kupac je dao pristanak za privremeno čuvanje fotografije dokumenta (ZZPL / BiH 12/2025: automatski se briše po povraćaju opreme).</span>
+            </label>
+            <button id="toggle-doc-photo-btn" type="button" class="btn-outline-sm" disabled>Snimi fotografiju dokumenta (opciono)</button>
+          </div>
+
+          <div class="form-group">
+            <label for="checkout-note" class="form-label">Napomena (opciono)</label>
+            <input id="checkout-note" type="text" class="form-control" placeholder="Na primer: gradilište Voždovac">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">Stavke na reversu</div>
+            <div id="checkout-lines" class="checkout-lines"></div>
+          </div>
+
+          <div id="checkout-totals" class="totals-box tabular"></div>
+          <div id="checkout-error" class="form-error hidden" role="alert"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="confirm-issue-btn" type="button" class="btn-cta full-btn">Izdaj i sačuvaj revers</button>
+        </div>
+      </div>
+
+      <div id="confirmation-state" class="hidden">
+        <div class="modal-body">
+          <div class="confirm-box">
+            <div class="confirm-icon" aria-hidden="true">✓</div>
+            <div id="confirm-title" class="confirm-title">Revers je uspešno izdat</div>
+            <div id="confirm-ref" class="confirm-ref tabular"></div>
+            <div id="confirm-speed" class="confirm-speed tabular"></div>
+            <p id="confirm-desc" class="confirm-desc"></p>
+            <div class="confirm-actions">
+              <button id="confirm-print-btn" type="button" class="btn-primary-sm">Štampaj / PDF revers</button>
+              <button id="confirm-to-rentals-btn" type="button" class="btn-secondary">Vidi aktivne reverse</button>
+              <button id="confirm-close-btn" type="button" class="btn-outline-sm">Nazad na izdavanje</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POVRAĆAJ OPREME -->
+  <div id="return-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="return-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="return-modal-title" class="modal-title">Povraćaj opreme</div>
+        <button id="close-return-btn" type="button" class="modal-close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="return-summary" class="totals-box"></div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="return-condition" class="form-label">Stanje vraćene opreme</label>
+          <select id="return-condition" class="form-control">
+            <option value="ok">Ispravno i kompletno</option>
+            <option value="damaged">Uočeno oštećenje / nedostaje deo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="return-deposit-action" class="form-label">Postupak sa depozitom</label>
+          <select id="return-deposit-action" class="form-control">
+            <option value="full">Vraćen ceo depozit kupcu</option>
+            <option value="partial">Zadržan deo depozita za štetu / kašnjenje</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="return-note" class="form-label">Beleška pri prijemu (opciono)</label>
+          <input id="return-note" type="text" class="form-control" placeholder="Na primer: očišćeno i spakovano u magacin">
+        </div>
+        <div id="return-privacy-notice" class="privacy-note hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="confirm-return-btn" type="button" class="btn-cta full-btn">Potvrdi povraćaj i oslobodi lager</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DODAJ NOVU OPREMU -->
+  <div id="equipment-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="equip-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="equip-modal-title" class="modal-title">Dodaj artikal na lager</div>
+        <button id="close-equip-btn" type="button" class="modal-close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="equip-mode" class="form-label">Režim praćenja *</label>
+            <select id="equip-mode" class="form-control">
+              <option value="bulk">Grupno po količini (bez QR)</option>
+              <option value="serial">Serijski primerak (QR šifra)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="equip-sku" class="form-label">Šifra / QR kod *</label>
+            <input id="equip-sku" type="text" class="form-control" placeholder="Npr. HLT-09 ili STO-10">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="equip-name" class="form-label">Naziv opreme *</label>
+          <input id="equip-name" type="text" class="form-control" placeholder="Npr. Stolica banket bela">
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="equip-qty" class="form-label">Količina *</label>
+            <input id="equip-qty" type="number" min="1" value="10" class="form-control tabular">
+          </div>
+          <div class="form-group">
+            <label for="equip-price" class="form-label">Cena / dan *</label>
+            <input id="equip-price" type="number" min="1" value="500" class="form-control tabular">
+          </div>
+          <div class="form-group">
+            <label for="equip-deposit" class="form-label">Depozit</label>
+            <input id="equip-deposit" type="number" min="0" value="1000" class="form-control tabular">
+          </div>
+        </div>
+        <div id="equip-error" class="form-error hidden" role="alert"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-equip-btn" type="button" class="btn-cta full-btn">Sačuvaj artikal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVISNI DNEVNIK -->
+  <div id="service-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="service-modal-title" class="modal-title">Servisni dnevnik</div>
+        <button id="close-service-btn" type="button" class="modal-close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="service-item-label" class="totals-box"></div>
+        <div class="form-group" style="margin-top: 10px;">
+          <label for="service-status-select" class="form-label">Status primerka</label>
+          <select id="service-status-select" class="form-control">
+            <option value="ok">Ispravan (spreman za izdavanje)</option>
+            <option value="service">Na servisu (blokiran za najam)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="service-note-input" class="form-label">Poslednja servisna beleška</label>
+          <input id="service-note-input" type="text" class="form-control" placeholder="Npr. zamenjeno ulje i očišćen filter">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="save-service-btn" type="button" class="btn-cta full-btn">Sačuvaj servisni status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UVOZ IZ CSV -->
+  <div id="csv-import-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div id="csv-modal-title" class="modal-title">Brzi uvoz opreme iz CSV / Excel tabele</div>
+        <button id="close-csv-btn" type="button" class="modal-close" aria-label="Zatvori">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="section-sub" style="margin: 0 0 8px;">Format reda: <code>SIFRA;Naziv;bulk|serial;Kolicina;CenaDan;Depozit</code></p>
+        <textarea id="csv-import-text" class="form-control" rows="5" placeholder="BUL-11;Mešalica 140L #11;serial;1;1800;8000"></textarea>
+        <div style="margin-top: 8px;">
+          <button id="load-csv-sample-btn" type="button" class="btn-outline-sm">Učitaj primer CSV tabele</button>
+        </div>
+        <div id="csv-import-error" class="form-error hidden" role="alert" style="margin-top: 8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="run-csv-import-btn" type="button" class="btn-cta full-btn">Uvezi u inventar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+</body>
+</html>

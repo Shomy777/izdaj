@@ -1,0 +1,15 @@
+# Tajne, okruženja i osetljivi podaci
+.env
+.env.*
+!.env.example
+
+# Python keš i testovi
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS i logovi
+.DS_Store
+Thumbs.db
+*.log
+tmp/
