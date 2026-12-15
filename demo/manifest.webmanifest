@@ -1,6 +1,6 @@
 {
-  "name": "Izdaj",
-  "short_name": "Izdaj",
+  "name": "Rentix",
+  "short_name": "Rentix",
   "description": "Prikaz rada aplikacije za iznajmljivanje alata, event, ski i foto opreme",
   "start_url": "./index.html",
   "display": "standalone",

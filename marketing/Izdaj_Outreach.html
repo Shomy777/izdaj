@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Izdaj Outreach • Email kontrolna tabla</title>
+  <title>Rentix Outreach • Email kontrolna tabla</title>
   <style>
     :root {
       --bg: #0b1117;
@@ -911,8 +911,8 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <div class="logo" aria-label="Izdaj">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36" role="img" aria-label="Izdaj">
+        <div class="logo" aria-label="Rentix">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="36" height="36" role="img" aria-label="Rentix">
             <defs>
               <linearGradient id="out_iz_bg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#1D4ED8"/>
@@ -921,13 +921,11 @@
             </defs>
             <rect width="256" height="256" rx="56" fill="url(#out_iz_bg)"/>
             <rect x="64" y="54" width="128" height="148" rx="16" fill="#FFFFFF"/>
-            <rect x="113" y="80" width="30" height="84" rx="8" fill="#1D4ED8"/>
-            <rect x="94" y="76" width="68" height="16" rx="8" fill="#1D4ED8"/>
-            <rect x="94" y="154" width="68" height="16" rx="8" fill="#1D4ED8"/>
+            <path d="M96 84 H132 C151 84 162 95 162 112 C162 126 153 136 138 139 L162 172 H140 L119 140 H114 V172 H96 Z M114 100 V124 H131 C140 124 144 119 144 112 C144 105 140 100 131 100 Z" fill="#1D4ED8" fill-rule="evenodd"/>
           </svg>
         </div>
         <div>
-          <h1>Izdaj Outreach • Email i poziv kontrolna tabla</h1>
+          <h1>Rentix Outreach • Email i poziv kontrolna tabla</h1>
           <p class="subtitle" id="headerSubtitle">Učitavanje podataka...</p>
         </div>
       </div>
@@ -956,7 +954,7 @@
         </div>
         <div class="field-group">
           <label class="field-label" for="sigProjectInput">Naziv projekta</label>
-          <input class="input-std" id="sigProjectInput" type="text" placeholder="Izdaj" />
+          <input class="input-std" id="sigProjectInput" type="text" placeholder="Rentix" />
         </div>
         <div class="field-group">
           <label class="field-label" for="sigEmailInput">Postojeći lični email</label>
@@ -964,7 +962,7 @@
         </div>
         <div class="field-group">
           <label class="field-label" for="sigLinkInput">Link ka prikazu (opciono)</label>
-          <input class="input-std" id="sigLinkInput" type="text" placeholder="https://izdaj-demo.pages.dev" />
+          <input class="input-std" id="sigLinkInput" type="text" placeholder="https://rentix-demo.pages.dev" />
         </div>
       </div>
     </section>
@@ -1067,8 +1065,8 @@
           <div class="field-group">
             <label class="field-label" for="newFirmAb">Varijanta emaila</label>
             <select class="select-std" id="newFirmAb">
-              <option value="A">A • Kratka</option>
-              <option value="B">B • Direktna</option>
+              <option value="A">A • Bez cene</option>
+              <option value="B">B • Sa cenom</option>
             </select>
           </div>
           <div class="field-group full">
@@ -1191,9 +1189,9 @@
     const DEFAULT_SIGNATURE = {
       name: "Mišo Aleksić",
       phone: "",
-      project: "Izdaj",
+      project: "Rentix",
       email: "",
-      demoLink: "https://izdaj-demo.pages.dev"
+      demoLink: "https://rentix-demo.pages.dev"
     };
 
     let activeNiche = "PRIORITY";
@@ -1207,11 +1205,14 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const sig = Object.assign({}, DEFAULT_SIGNATURE, parsed.signature || {});
+          if (sig.project === "Izdaj") sig.project = "Rentix";
+          if (sig.demoLink === "https://izdaj-demo.pages.dev") sig.demoLink = "https://rentix-demo.pages.dev";
           return {
             records: parsed.records || {},
             customContacts: Array.isArray(parsed.customContacts) ? parsed.customContacts : [],
             logs: Array.isArray(parsed.logs) ? parsed.logs : [],
-            signature: Object.assign({}, DEFAULT_SIGNATURE, parsed.signature || {})
+            signature: sig
           };
         }
       } catch (e) {}
@@ -1247,11 +1248,18 @@
       return String(text || "").replace(/\{\{POTPIS\}\}/g, formatSignatureBlock());
     }
 
+    function getEntryPricingPhrase(c) {
+      if (c.country === "BiH") {
+        return "od 35 KM mesečno (lokalna naplata u KM, bez deviznih troškova)";
+      }
+      return "od 2.000 RSD mesečno";
+    }
+
     function getPricingPhrase(c) {
       if (c.country === "BiH") {
-        return "57 do 96 KM mesečno (lokalna naplata u KM, bez deviznih troškova)";
+        return "35 do 70 KM mesečno (lokalna naplata u KM, bez deviznih troškova)";
       }
-      return "3.400 do 5.700 RSD mesečno";
+      return "2.000 do 4.000 RSD mesečno";
     }
 
     function buildDefaultEmail(c, templateKind) {
@@ -1259,6 +1267,7 @@
       const greet = c.greeting || "Poštovani,";
       const hook = c.customHook || `Za ${c.name}, praćenje slobodne opreme i reversa u gužvi često oduzima mnogo vremena.`;
       const pricing = getPricingPhrase(c);
+      const entryPricing = getEntryPricingPhrase(c);
 
       if (templateKind === "second") {
         return {
@@ -1266,7 +1275,7 @@
           body:
             `${greet}\n\n` +
             `Samo kratko da proverim da naš prethodni email za ${c.name} nije promakao u dnevnoj gužvi.\n\n` +
-            `Pravimo jednostavan domaći program Izdaj za rentale opreme: prati ${niche.modeHint}, omogućava štampu QR nalepnica i njihovo skeniranje običnom kamerom telefona unutar same aplikacije (bez posebnog skenera), sprečava dupla izdavanja za isti vikend i završava revers sa slikom stanja i depozitom za 15 sekundi (cena posle probe je ${pricing}).\n\n` +
+            `Pravimo jednostavan domaći program Rentix za rentale opreme: prati ${niche.modeHint}, omogućava štampu QR nalepnica i njihovo skeniranje običnom kamerom telefona unutar same aplikacije (bez posebnog skenera), sprečava dupla izdavanja za isti vikend i završava revers sa slikom stanja i depozitom za 15 sekundi (cena posle probe je ${pricing}).\n\n` +
             `Ako želite, mogu da Vam pošaljem kratak primer za Vašu radnju ili da se čujemo na 2 minuta. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
@@ -1304,11 +1313,11 @@
           body:
             `${greet}\n\n` +
             `${hook}\n\n` +
-            `Zato razvijamo domaći program Izdaj za rentale opreme:\n` +
+            `Zato razvijamo domaći program Rentix za rentale opreme:\n` +
             `• Razdvaja ${niche.modeHint} (QR nalepnice štampate iz aplikacije i skenirate običnom kamerom telefona unutar same aplikacije, bez posebnog skenera i bez instalacije).\n` +
             `• Samo izdavanje traje najviše 15 sekundi (skeniranje kamerom telefona ili izbor količine, kupac, opciona slika stanja i depozit).\n` +
             `• Automatski čuva PDF revers i sprečava preklapanje termina vikendom.\n\n` +
-            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu (planirana cena je ${pricing}). Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?\n\n` +
+            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu. Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1318,11 +1327,11 @@
         body:
           `${greet}\n\n` +
           `${hook}\n\n` +
-          `Pravimo jednostavan alat Izdaj koji menja svesku i Excel bez komplikovanih ERP sistema:\n` +
+          `Pravimo jednostavan alat Rentix koji menja svesku i Excel bez komplikovanih ERP sistema:\n` +
           `• Odvojen prikaz za grupnu opremu na količinu i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona direktno unutar same aplikacije (bez dodatnog hardvera).\n` +
           `• Na telefonu odmah vidite koliko komada je slobodno za određeni datum i ko kasni sa vraćanjem.\n` +
           `• Izdavanje sa slikom oštećenja, depozitom i gotovim PDF reversom završava se za 15 sekundi.\n\n` +
-          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${pricing}). Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?\n\n` +
+          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${entryPricing}). Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?\n\n` +
           `Srdačan pozdrav,\n{{POTPIS}}`
       };
     }
@@ -1550,8 +1559,8 @@
       const bRep = bContacts.filter((c) => countMatchesStatus(getRecord(c), "interested")).length;
 
       document.getElementById("abSummary").innerHTML = `
-        <span class="ab-chip a">A • KRATKA: ${aSent}/${aContacts.length} • ${aRep} odg.</span>
-        <span class="ab-chip b">B • DIREKTNA: ${bSent}/${bContacts.length} • ${bRep} odg.</span>
+        <span class="ab-chip a">A • BEZ CENE: ${aSent}/${aContacts.length} • ${aRep} odg.</span>
+        <span class="ab-chip b">B • SA CENOM: ${bSent}/${bContacts.length} • ${bRep} odg.</span>
       `;
     }
 
@@ -1680,7 +1689,7 @@
               <span class="firm-name">${escapeHtml(c.name)}</span>
               <span class="country-tag">${escapeHtml(c.country)}</span>
               <span class="niche-tag">${escapeHtml(NICHES[c.niche] ? NICHES[c.niche].label : c.niche)}</span>
-              <span class="ab-tag ${c.ab === "A" ? "ab-a" : "ab-b"}">${c.ab === "A" ? "A • KRATKA" : "B • DIREKTNA"}</span>
+              <span class="ab-tag ${c.ab === "A" ? "ab-a" : "ab-b"}">${c.ab === "A" ? "A • BEZ CENE" : "B • SA CENOM"}</span>
               ${webBadge}
             </div>
             <div class="firm-meta">${escapeHtml(c.city)} • ${escapeHtml(c.assortment)} • <em>${escapeHtml(c.signal)}</em></div>
@@ -1736,7 +1745,7 @@
             </div>
             <div class="phone-script-box" hidden>
               <h4>Skripta za telefonski poziv (radnim danom 10:00 do 14:30)</h4>
-              <p style="margin:0 0 6px;">„Dobar dan, zovem kratko u vezi sa jednim praktičnim pitanjem oko evidencije opreme i reversa. Pravimo jednostavnu domaću aplikaciju Izdaj za rentale opreme gde su odvojeni grupni artikli na količinu (stolice, skele) i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona unutar same aplikacije, a ceo revers sa slikom stanja i depozitom traje do 15 sekundi. Kako danas vodite zauzeće po datumima i reverse: u svesci, Excelu ili imate program?“</p>
+              <p style="margin:0 0 6px;">„Dobar dan, zovem kratko u vezi sa jednim praktičnim pitanjem oko evidencije opreme i reversa. Pravimo jednostavnu domaću aplikaciju Rentix za rentale opreme gde su odvojeni grupni artikli na količinu (stolice, skele) i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona unutar same aplikacije, a ceo revers sa slikom stanja i depozitom traje do 15 sekundi. Kako danas vodite zauzeće po datumima i reverse: u svesci, Excelu ili imate program?“</p>
               <strong>4 pitanja za proveru realnosti:</strong>
               <ol>
                 <li>Da li Vam se dešava da se rezervacije za vikend preklope ili da ne znate odmah koliko je tačno komada slobodno?</li>
@@ -2052,7 +2061,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `izdaj_outreach_${todayStamp().replace(/\./g, "-")}.csv`;
+      a.download = `rentix_outreach_${todayStamp().replace(/\./g, "-")}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("CSV evidencija preuzeta");
@@ -2064,7 +2073,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "izdaj_outreach_backup.json";
+      a.download = "rentix_outreach_backup.json";
       a.click();
       URL.revokeObjectURL(url);
       showToast("JSON backup sačuvan");

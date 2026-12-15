@@ -62,7 +62,7 @@ def run_group_1_static_security_and_parity():
     assert OUTREACH_PATH.is_file() and OUTREACH_PATH.stat().st_size > 0, "Nedostaje Izdaj_Outreach.html"
 
     manifest = json.loads((DEMO_DIR / "manifest.webmanifest").read_text(encoding="utf-8"))
-    assert manifest.get("name") == "Izdaj", "Neispravan naziv u manifest.webmanifest"
+    assert manifest.get("name") == "Rentix", "Neispravan naziv u manifest.webmanifest"
 
     secret_patterns = [
         r"ghp_[A-Za-z0-9]{20,}",
@@ -94,7 +94,7 @@ def run_group_1_static_security_and_parity():
     out_txt = OUTREACH_PATH.read_text(encoding="utf-8")
     assert ", ili" not in out_txt, "Pravopisna greška (, ili) u Izdaj_Outreach.html"
     assert "\u2014" not in out_txt and "\u2013" not in out_txt, "Nedozvoljena crta u Izdaj_Outreach.html"
-    assert not re.search(r"\bdemo\b", out_txt.replace("demoLink", "").replace("izdaj-demo.pages.dev", ""), re.I), "Zabranjena reč u tekstu Izdaj_Outreach.html"
+    assert not re.search(r"\bdemo\b", out_txt.replace("demoLink", "").replace("rentix-demo.pages.dev", "").replace("izdaj-demo.pages.dev", ""), re.I), "Zabranjena reč u tekstu Izdaj_Outreach.html"
     assert "alert(" not in out_txt and "confirm(" not in out_txt, "Nativni alert/confirm nije dozvoljen u Izdaj_Outreach.html"
 
     headers_txt = (DEMO_DIR / "_headers").read_text(encoding="utf-8")
@@ -113,10 +113,10 @@ def run_group_1_static_security_and_parity():
     sw_txt = (DEMO_DIR / "sw.js").read_text(encoding="utf-8")
     app_txt = (DEMO_DIR / "app.js").read_text(encoding="utf-8")
     assert "user-scalable=no" not in html_txt, "Viewport zabranjuje zumiranje"
-    assert "./styles.css?v=3" in html_txt and "./data.js?v=3" in html_txt and "./app.js?v=3" in html_txt
-    assert 'CACHE_NAME = "izdaj-prikaz-v3"' in sw_txt
-    assert "./styles.css?v=3" in sw_txt and "./data.js?v=3" in sw_txt and "./app.js?v=3" in sw_txt
-    assert "./sw.js?v=3" in app_txt
+    assert "./styles.css?v=4" in html_txt and "./data.js?v=4" in html_txt and "./app.js?v=4" in html_txt
+    assert 'CACHE_NAME = "izdaj-prikaz-v4"' in sw_txt
+    assert "./styles.css?v=4" in sw_txt and "./data.js?v=4" in sw_txt and "./app.js?v=4" in sw_txt
+    assert "./sw.js?v=4" in app_txt
 
     data_txt = (DEMO_DIR / "data.js").read_text(encoding="utf-8")
     json_part = data_txt.split("window.IZDAJ_NICHES = ", 1)[1].rstrip().rstrip(";")
