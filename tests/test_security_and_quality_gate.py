@@ -17,7 +17,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PRIKAZ_DIR = ROOT / "prikaz"
+DEMO_DIR = ROOT / "demo"
 OUTREACH_PATH = ROOT / "marketing" / "Izdaj_Outreach.html"
 EXPECTED_FILES = [
     "icon.svg",
@@ -34,7 +34,7 @@ EXPECTED_NICHES = ["alati", "event", "ski", "foto"]
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(PRIKAZ_DIR), **kwargs)
+        super().__init__(*args, directory=str(DEMO_DIR), **kwargs)
 
     def log_message(self, format, *args):
         pass
@@ -57,11 +57,11 @@ def launch_browser(playwright):
 
 def run_group_1_static_security_and_parity():
     for fname in EXPECTED_FILES:
-        fpath = PRIKAZ_DIR / fname
+        fpath = DEMO_DIR / fname
         assert fpath.is_file() and fpath.stat().st_size > 0, f"Nedostaje ili je prazan fajl: {fname}"
     assert OUTREACH_PATH.is_file() and OUTREACH_PATH.stat().st_size > 0, "Nedostaje Izdaj_Outreach.html"
 
-    manifest = json.loads((PRIKAZ_DIR / "manifest.webmanifest").read_text(encoding="utf-8"))
+    manifest = json.loads((DEMO_DIR / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest.get("name") == "Izdaj", "Neispravan naziv u manifest.webmanifest"
 
     secret_patterns = [
@@ -71,7 +71,7 @@ def run_group_1_static_security_and_parity():
         r"testSecret",
         r"https?://[^/\s:@]+:[^/\s@]+@",
     ]
-    scan_targets = [PRIKAZ_DIR / f for f in EXPECTED_FILES]
+    scan_targets = [DEMO_DIR / f for f in EXPECTED_FILES]
     scan_targets.append(OUTREACH_PATH)
     scan_targets.extend((ROOT / "tests").glob("*.py"))
 
@@ -83,7 +83,7 @@ def run_group_1_static_security_and_parity():
             assert not re.search(pat, txt), f"Pronađen osetljiv obrazac ({pat}) u {target}"
 
     for fname in EXPECTED_FILES:
-        txt = (PRIKAZ_DIR / fname).read_text(encoding="utf-8")
+        txt = (DEMO_DIR / fname).read_text(encoding="utf-8")
         if fname != "icon.svg":
             assert "http://" not in txt and "https://" not in txt, f"Spoljni URL pronađen u {fname}"
         assert "supabase" not in txt.lower(), f"Supabase referenca pronađena u {fname}"
@@ -97,7 +97,7 @@ def run_group_1_static_security_and_parity():
     assert not re.search(r"\bdemo\b", out_txt.replace("demoLink", "").replace("izdaj-demo.pages.dev", ""), re.I), "Zabranjena reč u tekstu Izdaj_Outreach.html"
     assert "alert(" not in out_txt and "confirm(" not in out_txt, "Nativni alert/confirm nije dozvoljen u Izdaj_Outreach.html"
 
-    headers_txt = (PRIKAZ_DIR / "_headers").read_text(encoding="utf-8")
+    headers_txt = (DEMO_DIR / "_headers").read_text(encoding="utf-8")
     for required_hdr in [
         "X-Robots-Tag: noindex, nofollow",
         "X-Content-Type-Options: nosniff",
@@ -109,16 +109,16 @@ def run_group_1_static_security_and_parity():
     ]:
         assert required_hdr in headers_txt, f"Nedostaje bezbednosni header u _headers: {required_hdr}"
 
-    html_txt = (PRIKAZ_DIR / "index.html").read_text(encoding="utf-8")
-    sw_txt = (PRIKAZ_DIR / "sw.js").read_text(encoding="utf-8")
-    app_txt = (PRIKAZ_DIR / "app.js").read_text(encoding="utf-8")
+    html_txt = (DEMO_DIR / "index.html").read_text(encoding="utf-8")
+    sw_txt = (DEMO_DIR / "sw.js").read_text(encoding="utf-8")
+    app_txt = (DEMO_DIR / "app.js").read_text(encoding="utf-8")
     assert "user-scalable=no" not in html_txt, "Viewport zabranjuje zumiranje"
     assert "./styles.css?v=1" in html_txt and "./data.js?v=1" in html_txt and "./app.js?v=1" in html_txt
     assert 'CACHE_NAME = "izdaj-prikaz-v1"' in sw_txt
     assert "./styles.css?v=1" in sw_txt and "./data.js?v=1" in sw_txt and "./app.js?v=1" in sw_txt
     assert "./sw.js?v=1" in app_txt
 
-    data_txt = (PRIKAZ_DIR / "data.js").read_text(encoding="utf-8")
+    data_txt = (DEMO_DIR / "data.js").read_text(encoding="utf-8")
     json_part = data_txt.split("window.IZDAJ_NICHES = ", 1)[1].rstrip().rstrip(";")
     json_clean = re.sub(r"([\{\n,]\s*)([a-zA-Z0-9_]+)\s*:", r'\1"\2":', json_part)
     niches = json.loads(json_clean)
@@ -313,7 +313,7 @@ def run_group_4_file_protocol(browser):
     page_errors = []
     page.on("pageerror", lambda exc: page_errors.append(str(exc)))
 
-    page.goto((PRIKAZ_DIR / "index.html").as_uri(), wait_until="load")
+    page.goto((DEMO_DIR / "index.html").as_uri(), wait_until="load")
     assert "AlatPro Rental" in page.locator("#company-name-header").inner_text()
     assert page.locator("#pult-catalog .item-card").count() == 10
     assert len(page_errors) == 0, f"JS greške pri file:// otvaranju: {page_errors}"

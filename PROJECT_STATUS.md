@@ -9,8 +9,8 @@
 > - **Ocena opravdanosti:** **`8,5 / 10`** (`~220 EUR/mes` neto kod `5` firmi, `~440 EUR/mes` kod `10` firmi, `~1.100 EUR/mes` kod `25` firmi).
 > - **Potvrđena ciljna grupa:** (1) Rentali građevinskih alata i mašina (najjači celogodišnji kupci), (2) rentali event i svadbene opreme (šatori, stolovi, stolice), (3) realnih `100 do 200` sezonskih ski/bike/kvad rentala u RS i BiH i (4) rentali foto/video opreme.
 > - **Ključna UX pravila iz revizije:** Razdvojen **grupni inventar po komadu** (npr. 240 stolica bez QR nalepnica) od **serijskih artikala sa QR kodom** (hilti, agregat, skije), uz **izdavanje na pultu za najviše 15 sekundi** i lokalnu naplatu u **KM** za BiH ski i alat rentale.
-> - **Izrađeno (`2026-12-12`):** Klikabilni prikaz aplikacije (`prikaz/`) za sve 4 niše (`alati`, `event`, `ski` u `KM`, `foto`), lokalna outreach kontrolna tabla (`marketing/Izdaj_Outreach.html`) sa `44` proverena rentala u RS i BiH (`20` alati + `15` event + `5` ski + `4` foto), spisak u `marketing/b2b_email_lista_rentala.md` i verifikovan QA/bezbednosni test (`tests/test_security_and_quality_gate.py`: `TEST PASS`).
-> - **Sledeći korak:** Otpremiti `prikaz/` na Cloudflare Pages (`*.pages.dev`), uneti lični email vlasnika i link u `Potpis` na `marketing/Izdaj_Outreach.html` i pokrenuti Fazu 1 (pozivi `10:00 do 14:30` i emailovi ka prvih `35` rentala alata i event opreme).
+> - **Izrađeno (`2026-12-12`):** Klikabilni prikaz aplikacije (`demo/`) za sve 4 niše (`alati`, `event`, `ski` u `KM`, `foto`), lokalna outreach kontrolna tabla (`marketing/Izdaj_Outreach.html`) sa `44` proverena rentala u RS i BiH (`20` alati + `15` event + `5` ski + `4` foto), spisak u `marketing/b2b_email_lista_rentala.md` i verifikovan QA/bezbednosni test (`tests/test_security_and_quality_gate.py`: `TEST PASS`).
+> - **Sledeći korak:** Otpremiti `demo/` na Cloudflare Pages (`*.pages.dev`), uneti lični email vlasnika i link u `Potpis` na `marketing/Izdaj_Outreach.html` i pokrenuti Fazu 1 (pozivi `10:00 do 14:30` i emailovi ka prvih `35` rentala alata i event opreme).
 
 ---
 
@@ -36,7 +36,7 @@
 
 | Faza | Cilj | Kriterijum prelaza (Gate) | Status |
 | :--- | :--- | :--- | :--- |
-| **Faza 0** | Priprema prototipa (kalendar po komadu/serijski, pult izdavanje <= 15 s, PDF revers) i spiska 35+ rentala | Spreman prikaz (`prikaz/`), outreach tabla (`44` rentala) i `TEST PASS` (`test_security_and_quality_gate.py`) | `ZAVRŠENO (2026-12-12)` |
+| **Faza 0** | Priprema prototipa (kalendar po komadu/serijski, pult izdavanje <= 15 s, PDF revers) i spiska 35+ rentala | Spreman prikaz (`demo/`), outreach tabla (`44` rentala) i `TEST PASS` (`test_security_and_quality_gate.py`) | `ZAVRŠENO (2026-12-12)` |
 | **Faza 1** | Validacija tržišta: telefonski pozivi i emailovi ka 35 rentala u RS i BiH (`7` dana) | Najmanje **`3 do 5` vlasnika** traži pilot probu za svoj pult | `SPREMNO ZA START` |
 | **Faza 2** | Izrada MVP aplikacije (`3` do `4` nedelje na deljenoj Supabase `TEST` + `PROD` bazi, privatni Storage, Cloudflare Pages) | `TEST PASS` (oba režima lagera, `pg_advisory_xact_lock`, <= 15 s pult tok, RLS, `localhost` štit) | `NA ČEKANJU` |
 | **Faza 3** | Pilot rad sa prvim rentalima alata/event opreme i prelazak na mesečnu naplatu | Prvih `5` do `10` plaćenih firmi u RSD i KM | `NA ČEKANJU` |
@@ -47,7 +47,7 @@
 
 - **Pravni status i firma (RS/BiH):** Paušalna agencija (`62.01`) u Srbiji **još nije otvorena** i domen još nije zakupljen (trošak u Fazi 0 i Fazi 1 ostaje `0 EUR`); otvaranje firme u Srbiji planirano je tek u Fazi 3 po potvrdi tražnje. U Bosni i Hercegovini već postoji mogućnost lokalne naplate u `KM (BAM)`.
 - **Email nalog za validaciju (Faza 0 i Faza 1):** Za prvih `50 do 100` ručno poslatih poruka **ne kupovati domen unapred niti otvarati nov hladan Gmail nalog bez istorije**. Koristi se postojeći svakodnevni lični mejl vlasnika (uz jasan potpis sa imenom, telefonom i linkom ka demo ekranima) uz trošak `0 EUR`.
-- **Git repozitorijum:** Povezan na grani `main` sa `origin` (`https://github.com/Shomy777/izdaj.git`) i Cloudflare Pages projekat `izdaj-demo` (`Build output directory: prikaz`, javna adresa `https://izdaj-demo.pages.dev`).
+- **Git repozitorijum:** Povezan na grani `main` sa `origin` (`https://github.com/Shomy777/izdaj.git`) i Cloudflare Pages projekat `izdaj-demo` (`Build output directory: demo`, javna adresa `https://izdaj-demo.pages.dev`).
 - **Supabase `TEST` i `PROD` projekti:** Planirani od prvog dana razvoja sa odvojenim projektima i privatnim Storage-om za fotografije stanja opreme.
 - **Naplata:** Planirano tek u Fazi 3: Srbija B2B preko planirane paušalne agencije `62.01` (NBS IPS QR faktura); BiH lokalna naplata u `KM (BAM)`.
 
