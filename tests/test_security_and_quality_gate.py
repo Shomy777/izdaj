@@ -113,10 +113,10 @@ def run_group_1_static_security_and_parity():
     sw_txt = (DEMO_DIR / "sw.js").read_text(encoding="utf-8")
     app_txt = (DEMO_DIR / "app.js").read_text(encoding="utf-8")
     assert "user-scalable=no" not in html_txt, "Viewport zabranjuje zumiranje"
-    assert "./styles.css?v=2" in html_txt and "./data.js?v=2" in html_txt and "./app.js?v=2" in html_txt
-    assert 'CACHE_NAME = "izdaj-prikaz-v2"' in sw_txt
-    assert "./styles.css?v=2" in sw_txt and "./data.js?v=2" in sw_txt and "./app.js?v=2" in sw_txt
-    assert "./sw.js?v=2" in app_txt
+    assert "./styles.css?v=3" in html_txt and "./data.js?v=3" in html_txt and "./app.js?v=3" in html_txt
+    assert 'CACHE_NAME = "izdaj-prikaz-v3"' in sw_txt
+    assert "./styles.css?v=3" in sw_txt and "./data.js?v=3" in sw_txt and "./app.js?v=3" in sw_txt
+    assert "./sw.js?v=3" in app_txt
 
     data_txt = (DEMO_DIR / "data.js").read_text(encoding="utf-8")
     json_part = data_txt.split("window.IZDAJ_NICHES = ", 1)[1].rstrip().rstrip(";")

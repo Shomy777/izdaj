@@ -1560,7 +1560,7 @@
 
   function registerServiceWorker() {
     if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js?v=2").catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=3").catch(function () {});
     }
   }
 
