@@ -10,9 +10,9 @@
   <title>Rentix: Izdavanje opreme, kalendar dostupnosti i brzi revers</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css?v=4">
-  <script src="./data.js?v=4" defer></script>
-  <script src="./app.js?v=4" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script src="./data.js?v=5" defer></script>
+  <script src="./app.js?v=5" defer></script>
 </head>
 <body>
   <div id="niche-bar" class="niche-bar">
@@ -49,14 +49,12 @@
       <section id="view-pult" aria-label="Brzi pult prijem i izdavanje">
         <div class="pult-hero-card">
           <div class="pult-hero-top">
-            <div>
-              <div class="pult-hero-title">Brzo izdavanje opreme</div>
-              <div class="pult-hero-sub">Skeniranje QR nalepnice kamerom telefona unutar aplikacije ili brz unos količine (do 15 sekundi)</div>
-            </div>
+            <div class="pult-hero-title">Brzo izdavanje opreme</div>
             <span id="pult-timer-badge" class="timer-badge tabular">Spremno</span>
           </div>
+          <div class="pult-hero-sub">Skeniranje QR nalepnice kamerom telefona unutar aplikacije ili brz unos količine (do 15 sekundi)</div>
           <div class="qr-row">
-            <input id="qr-scan-input" type="text" class="form-control qr-input" placeholder="Unesi QR šifru serijske opreme (npr. HLT-04)..." autocomplete="off">
+            <input id="qr-scan-input" type="text" class="form-control qr-input" placeholder="Unesi QR šifru (npr. HLT-04)" autocomplete="off">
             <button id="qr-sim-btn" type="button" class="btn-secondary qr-btn">Simuliraj QR sken</button>
           </div>
         </div>
@@ -77,7 +75,7 @@
             </div>
             <div class="preset-row" aria-label="Brzi izbor termina">
               <button type="button" class="preset-btn" data-preset="today">Danas</button>
-              <button type="button" class="preset-btn" data-preset="weekend">Vikend (2 dana)</button>
+              <button type="button" class="preset-btn" data-preset="weekend">Vikend</button>
               <button type="button" class="preset-btn" data-preset="three">3 dana</button>
               <button type="button" class="preset-btn" data-preset="seven">7 dana</button>
             </div>

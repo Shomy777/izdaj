@@ -667,12 +667,12 @@
     var summary = getCartSummary();
     els.pultTotalDisplay.textContent = formatMoney(summary.totalPrice);
     if (!summary.lines.length) {
-      els.pultSubDisplay.textContent = "Izaberite opremu za revers (" + formatShortDay(state.dateFrom) + " do " + formatShortDay(state.dateTo) + ")";
+      els.pultSubDisplay.textContent = "Izaberite opremu";
       els.openCheckoutBtn.disabled = true;
       els.pultTimerBadge.textContent = "Spremno";
     } else {
       var stavkeLabel = formatStavke(summary.lines.length);
-      els.pultSubDisplay.textContent = stavkeLabel + " • " + summary.totalUnits + " kom • Predloženi depozit " + formatMoney(summary.suggestedDeposit);
+      els.pultSubDisplay.textContent = stavkeLabel + " • Depozit " + formatMoney(summary.suggestedDeposit);
       els.openCheckoutBtn.disabled = false;
       els.pultTimerBadge.textContent = "Na reversu: " + stavkeLabel;
     }
@@ -1560,7 +1560,7 @@
 
   function registerServiceWorker() {
     if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js?v=4").catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=5").catch(function () {});
     }
   }
 

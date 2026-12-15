@@ -274,8 +274,8 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
+  margin-bottom: 4px;
+  flex-wrap: nowrap;
 }
 
 .pult-hero-title {
@@ -287,6 +287,7 @@ textarea {
 .pult-hero-sub {
   font-size: 12px;
   color: var(--text-secondary);
+  margin-bottom: 8px;
 }
 
 .timer-badge {
@@ -1229,12 +1230,61 @@ textarea {
 }
 
 @media (max-width: 560px) {
-  .date-inputs-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .view-switcher {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .date-days-wrap,
+  .view-switch-btn {
+    padding: 7px 4px;
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .qr-row {
+    flex-direction: column;
+  }
+  .qr-input {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .qr-btn {
+    width: 100%;
+  }
+  .date-inputs-row {
+    grid-template-columns: 1fr;
+  }
+  .date-days-wrap {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+  .date-days-wrap .field-label {
+    margin-bottom: 0;
+  }
+  .days-badge {
+    height: 32px;
+  }
   .preset-row {
     grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .preset-btn {
+    padding: 7px 4px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .cart-summary-sub {
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .cart-bar .btn-cta {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    flex-shrink: 0;
   }
   .item-card {
     flex-direction: column;
