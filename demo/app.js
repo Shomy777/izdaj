@@ -57,6 +57,8 @@
     els.qrSimBtn = document.getElementById("qr-sim-btn");
     els.dateFrom = document.getElementById("date-from");
     els.dateTo = document.getElementById("date-to");
+    els.dateFromDisplay = document.getElementById("date-from-display");
+    els.dateToDisplay = document.getElementById("date-to-display");
     els.daysBadge = document.getElementById("days-badge");
     els.pultErrorBanner = document.getElementById("pult-error-banner");
     els.pultSearch = document.getElementById("pult-search");
@@ -520,6 +522,12 @@
   function renderDateRow() {
     els.dateFrom.value = state.dateFrom;
     els.dateTo.value = state.dateTo;
+    if (els.dateFromDisplay) {
+      els.dateFromDisplay.textContent = formatSrDate(state.dateFrom);
+    }
+    if (els.dateToDisplay) {
+      els.dateToDisplay.textContent = formatSrDate(state.dateTo);
+    }
     var days = calcDaysInclusive(state.dateFrom, state.dateTo);
     els.daysBadge.textContent = days === 1 ? "1 dan" : days + " dana";
   }
@@ -1193,6 +1201,14 @@
       }
     });
 
+    [els.dateFrom, els.dateTo].forEach(function (inp) {
+      inp.addEventListener("click", function () {
+        if (typeof this.showPicker === "function") {
+          try { this.showPicker(); } catch (err) {}
+        }
+      });
+    });
+
     els.dateFrom.addEventListener("change", function () {
       if (els.dateFrom.value) {
         state.dateFrom = els.dateFrom.value;
@@ -1560,7 +1576,7 @@
 
   function registerServiceWorker() {
     if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js?v=5").catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=6").catch(function () {});
     }
   }
 

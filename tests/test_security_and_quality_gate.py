@@ -113,10 +113,10 @@ def run_group_1_static_security_and_parity():
     sw_txt = (DEMO_DIR / "sw.js").read_text(encoding="utf-8")
     app_txt = (DEMO_DIR / "app.js").read_text(encoding="utf-8")
     assert "user-scalable=no" not in html_txt, "Viewport zabranjuje zumiranje"
-    assert "./styles.css?v=5" in html_txt and "./data.js?v=5" in html_txt and "./app.js?v=5" in html_txt
-    assert 'CACHE_NAME = "izdaj-prikaz-v5"' in sw_txt
-    assert "./styles.css?v=5" in sw_txt and "./data.js?v=5" in sw_txt and "./app.js?v=5" in sw_txt
-    assert "./sw.js?v=5" in app_txt
+    assert "./styles.css?v=6" in html_txt and "./data.js?v=6" in html_txt and "./app.js?v=6" in html_txt
+    assert 'CACHE_NAME = "izdaj-prikaz-v6"' in sw_txt
+    assert "./styles.css?v=6" in sw_txt and "./data.js?v=6" in sw_txt and "./app.js?v=6" in sw_txt
+    assert "./sw.js?v=6" in app_txt
 
     data_txt = (DEMO_DIR / "data.js").read_text(encoding="utf-8")
     json_part = data_txt.split("window.IZDAJ_NICHES = ", 1)[1].rstrip().rstrip(";")
@@ -262,6 +262,10 @@ def run_group_3_responsive_and_outreach(browser, base_url):
         page.on("pageerror", lambda exc: page_errors.append(f"{w}x{h}: {exc}"))
 
         page.goto(f"{base_url}/index.html?nisa=ski", wait_until="networkidle")
+        d_from = page.locator("#date-from-display").inner_text().strip()
+        d_to = page.locator("#date-to-display").inner_text().strip()
+        assert re.match(r"^\d{2}\.\d{2}\.\d{4}\.$", d_from), f"Neispravan srpski format datuma preuzimanja: {d_from}"
+        assert re.match(r"^\d{2}\.\d{2}\.\d{4}\.$", d_to), f"Neispravan srpski format datuma povraćaja: {d_to}"
         for tab_id in ["#tab-pult-btn", "#tab-kalendar-btn", "#tab-reversi-btn", "#tab-oprema-btn"]:
             page.locator(tab_id).click()
             overflow = page.evaluate("document.documentElement.scrollWidth - window.innerWidth")
