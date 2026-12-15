@@ -94,7 +94,7 @@ def run_group_1_static_security_and_parity():
     out_txt = OUTREACH_PATH.read_text(encoding="utf-8")
     assert ", ili" not in out_txt, "Pravopisna greška (, ili) u Izdaj_Outreach.html"
     assert "\u2014" not in out_txt and "\u2013" not in out_txt, "Nedozvoljena crta u Izdaj_Outreach.html"
-    assert not re.search(r"\bdemo\b", out_txt.replace("demoLink", ""), re.I), "Zabranjena reč u tekstu Izdaj_Outreach.html"
+    assert not re.search(r"\bdemo\b", out_txt.replace("demoLink", "").replace("izdaj-demo.pages.dev", ""), re.I), "Zabranjena reč u tekstu Izdaj_Outreach.html"
     assert "alert(" not in out_txt and "confirm(" not in out_txt, "Nativni alert/confirm nije dozvoljen u Izdaj_Outreach.html"
 
     headers_txt = (PRIKAZ_DIR / "_headers").read_text(encoding="utf-8")

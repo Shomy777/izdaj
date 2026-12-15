@@ -47,7 +47,7 @@
 
 - **Pravni status i firma (RS/BiH):** Paušalna agencija (`62.01`) u Srbiji **još nije otvorena** i domen još nije zakupljen (trošak u Fazi 0 i Fazi 1 ostaje `0 EUR`); otvaranje firme u Srbiji planirano je tek u Fazi 3 po potvrdi tražnje. U Bosni i Hercegovini već postoji mogućnost lokalne naplate u `KM (BAM)`.
 - **Email nalog za validaciju (Faza 0 i Faza 1):** Za prvih `50 do 100` ručno poslatih poruka **ne kupovati domen unapred niti otvarati nov hladan Gmail nalog bez istorije**. Koristi se postojeći svakodnevni lični mejl vlasnika (uz jasan potpis sa imenom, telefonom i linkom ka demo ekranima) uz trošak `0 EUR`.
-- **Git repozitorijum:** Inicijalizovan lokalno na grani `main` sa `origin` (`https://github.com/Shomy777/izdaj.git`); spreman za prvi `push` čim vlasnik kreira prazan repozitorijum na GitHub-u, a zatim povezivanje na Cloudflare Pages (`Build output directory: prikaz`).
+- **Git repozitorijum:** Povezan na grani `main` sa `origin` (`https://github.com/Shomy777/izdaj.git`) i Cloudflare Pages projekat `izdaj-demo` (`Build output directory: prikaz`, javna adresa `https://izdaj-demo.pages.dev`).
 - **Supabase `TEST` i `PROD` projekti:** Planirani od prvog dana razvoja sa odvojenim projektima i privatnim Storage-om za fotografije stanja opreme.
 - **Naplata:** Planirano tek u Fazi 3: Srbija B2B preko planirane paušalne agencije `62.01` (NBS IPS QR faktura); BiH lokalna naplata u `KM (BAM)`.
 
