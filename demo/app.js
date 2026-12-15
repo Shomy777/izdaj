@@ -651,6 +651,18 @@
     };
   }
 
+  function formatStavke(n) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) {
+      return n + " stavka";
+    }
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+      return n + " stavke";
+    }
+    return n + " stavki";
+  }
+
   function renderPultBar() {
     var summary = getCartSummary();
     els.pultTotalDisplay.textContent = formatMoney(summary.totalPrice);
@@ -659,10 +671,10 @@
       els.openCheckoutBtn.disabled = true;
       els.pultTimerBadge.textContent = "Spremno";
     } else {
-      els.pultSubDisplay.textContent = summary.lines.length + " stavki • " + summary.totalUnits + " kom • Predloženi depozit " + formatMoney(summary.suggestedDeposit);
+      var stavkeLabel = formatStavke(summary.lines.length);
+      els.pultSubDisplay.textContent = stavkeLabel + " • " + summary.totalUnits + " kom • Predloženi depozit " + formatMoney(summary.suggestedDeposit);
       els.openCheckoutBtn.disabled = false;
-      var elapsed = state.pultStartMs ? Math.max(1, Math.round((Date.now() - state.pultStartMs) / 1000)) : 1;
-      els.pultTimerBadge.textContent = "U toku: " + elapsed + " s";
+      els.pultTimerBadge.textContent = "Na reversu: " + stavkeLabel;
     }
   }
 
@@ -1548,7 +1560,7 @@
 
   function registerServiceWorker() {
     if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
-      navigator.serviceWorker.register("./sw.js?v=1").catch(function () {});
+      navigator.serviceWorker.register("./sw.js?v=2").catch(function () {});
     }
   }
 
