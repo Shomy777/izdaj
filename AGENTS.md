@@ -25,7 +25,7 @@ Ova pravila važe za sav rad u repozitorijumu projekta **`Izdaj`** (`izdaj.com` 
 
 ## 2. Kontinuitet sesije i upravljanje projektom
 
-- Na početku svake nove sesije prvo pročitaj `INFRASTRUKTURA_I_NALOZI.md`, `PROJECT_STATUS.md`, `NEW_PROJECT_PLAYBOOK.md` i `03_Biznis_Analiza_Softver_Iznajmljivanje_Opreme.md`.
+- Na početku svake nove sesije prvo pročitaj samo `INFRASTRUKTURA_I_NALOZI.md` i `PROJECT_STATUS.md` (vrh i aktuelnu fazu). Velike fajlove (`NEW_PROJECT_PLAYBOOK.md` i `03_Biznis_Analiza_Softver_Iznajmljivanje_Opreme.md`) otvaraj ciljano po sekcijama samo kada je potrebno za konkretan zadatak.
 - Potvrdi trenutnu Git granu, izmene u radnom stablu, ciljnu okolinu objave i to da li zadatak zavisi od `TEST` ili `PROD` baze podataka.
 - Ranije `PASS` beleške tretiraj kao istorijski dokaz za taj trenutak, a ne kao garanciju da kasnija izmena radi bez provere.
 - Čuvaj korisničke izmene u radnom stablu i ažuriraj `PROJECT_STATUS.md` samo nakon verifikovanog koraka.
@@ -76,6 +76,7 @@ Od prvog dana projekta koriste se strogo odvojeni **TEST** i **PROD** Supabase p
 - Produkciona aplikacija i izolovani demo centar imaju odvojene grane i domene objave.
 - Ne objavljuj frontend izmenu koja zavisi od nove SQL migracije pre nego što je migracija odobrena i primenjena na produkciji.
 - Posle svake objave proveri žive fajlove i kritični tok bezbednim read-only metodama.
+- **Cloudflare Pages UI i keš statičkog prikaza (`demo/`):** Pri davanju uputstva za kreiranje novog Cloudflare Pages projekta, nikada ne navoditi nepostojeću gornju karticu `Pages` pod `Workers & Pages -> Create`; tačna putanja je `dash.cloudflare.com -> Workers & Pages -> Create -> skrol do dna na „Looking to deploy Pages? Get started“ -> Import an existing Git repository`. Nakon svake izmene u `demo/`, obavezno podići verziju keša u `demo/sw.js` (`CACHE_NAME`) i query verziju resursa (`?v=N`), pa gurnuti na `main` pre provere uživo.
 
 ---
 
@@ -91,11 +92,11 @@ Od prvog dana projekta koriste se strogo odvojeni **TEST** i **PROD** Supabase p
    - Bez nepotrebnih crtica (`—`, `–`, `-`) u rečenicama i naslovima; koristi dvotačku, zarez, tačku ili tačku u sredini (`•`).
    - Bez `, ili` sa zarezom ispred `ili`.
    - Koristi pravilne srpske navodnike `„...“`; `EUR`/`USD` umesto znaka dolara.
-   - Naziv brenda uvek piši **`Izdaj`** (uz planirane domene `izdaj.com`, `izdaj.rs`, `izdaj.ba`, `izdaj.app`).
+   - **Razdvajanje radnog i javnog naziva brenda:** Radni naziv projekta, folder, repozitorijum, putanje fajlova i interni ključevi skladišta ostaju **`Izdaj`**, dok se u svim javnim materijalima (`demo/` i `marketing/Izdaj_Outreach.html`) koristi isključivo brend **`Rentix`** (živi prikaz: `https://rentix-demo.pages.dev`).
    - U porukama ka tradicionalnim vlasnicima rentala alata i event opreme izbegavaj reč `demo`; umesto toga piši prirodno *„Da li želite da Vam pošaljem kratak primer za Vaš pult?“* ili *„mogu da Vam pokažem uživo kako izgleda na telefonu“*.
 4. **Lokalna HTML outreach kontrolna tabla (`marketing/Izdaj_Outreach.html`):**
    - Kada počne priprema kontakata za Fazu 0 ili Fazu 1, napravi samostalnu statičku HTML stranicu `marketing/Izdaj_Outreach.html` (radi direktno preko `file://` bez servera i bez spoljnih CDN skripti) i prateću listu javnih kontakata `marketing/b2b_lista_kontakata.md` (sa MX proverom email domena i bez scrapinga društvenih mreža).
-   - Kontrolna tabla obavezno sadrži: KPI kartice i GO brojač vezan za prag iz `PROJECT_STATUS.md`, filtere (niša, RS/BiH tržište, prioritet, status: *Za slanje*, *Poslato*, *Follow-up*, *Odgovorili*, *Zainteresovani / GO*, *Odbili*) i pretragu, A/B šablone kratkih email poruka sa 1-klik otvaranjem u **Gmail** (`mail.google.com/mail/?view=cm...`) i podrazumevanom **Mail** klijentu (`mailto:`) plus kopiranje naslova i teksta, **2. Email (Follow-up)** podsetnik nakon `3` do `5` dana bez odgovora, podesiv potpis, beleške po firmi, dnevnik aktivnosti (`localStorage` sa sanitizacijom), modal za dodavanje novih firmi i **JSON / UTF-8 CSV (sa BOM)** izvoz i uvoz zaštićen od formula injekcije (`'=...`), uz `0` JS grešaka i čist prikaz na `360px` i `1280px`.
+   - Kontrolna tabla obavezno sadrži: KPI kartice i GO brojač vezan za prag iz `PROJECT_STATUS.md`, filtere (niša, RS/BiH tržište, prioritet, status: *Za slanje*, *Poslato*, *Follow-up*, *Odgovorili*, *Zainteresovani / GO*, *Odbili*) i pretragu, A/B šablone kratkih email poruka (`A • BEZ CENE` i `B • SA CENOM` sa okruglim iznosima `2.000 / 4.000 / 6.000 RSD`, odnosno `35 / 70 / 100 KM`) sa 1-klik otvaranjem u **Gmail** (`mail.google.com/mail/?view=cm...`) i podrazumevanom **Mail** klijentu (`mailto:`) plus kopiranje naslova i teksta, **automatsko generisanje ciljanog linka po niši firme (`?nisa=<alati|event|ski|foto>&cist=1`)** u svakom potpisu i poruci (nikada samo osnovni URL bez parametra niše), **2. Email (Follow-up)** podsetnik nakon `3` do `5` dana bez odgovora, podesiv potpis, beleške po firmi, dnevnik aktivnosti (`localStorage` sa sanitizacijom), modal za dodavanje novih firmi i **JSON / UTF-8 CSV (sa BOM)** izvoz i uvoz zaštićen od formula injekcije (`'=...`), uz `0` JS grešaka i čist prikaz na `360px` i `1280px`.
 
 ---
 

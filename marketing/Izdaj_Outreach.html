@@ -961,7 +961,7 @@
           <input class="input-std" id="sigEmailInput" type="email" placeholder="vas.licni@gmail.com" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="sigLinkInput">Link ka prikazu (opciono)</label>
+          <label class="field-label" for="sigLinkInput">Osnovni link prikaza (automatski dodaje nišu i čist prikaz)</label>
           <input class="input-std" id="sigLinkInput" type="text" placeholder="https://rentix-demo.pages.dev" />
         </div>
       </div>
@@ -1107,10 +1107,10 @@
     const STORAGE_KEY = "izdaj_outreach_v1";
 
     const NICHES = {
-      A: { code: "A", label: "A • Alati i mašine", full: "Rentali građevinskog alata, mašina i skela", modeHint: "serijske mašine sa QR kodom i servisom (hilti, vibro ploče, agregati) i grupne skele/podupirače" },
-      B: { code: "B", label: "B • Event oprema", full: "Rentali šatora, stolova, stolica i ozvučenja", modeHint: "grupnu opremu po komadu (stolice, stolovi bez lepljenja QR na svaku stolicu) i pojedinačne šatore/ozvučenje" },
-      C: { code: "C", label: "C • Ski i bike", full: "Ski, snoubord i e-bike rentali", modeHint: "brzo skeniranje skija i bordova na pultu za najviše 15 sekundi uz evidenciju depozita" },
-      D: { code: "D", label: "D • Foto i video", full: "Rentali kamera, objektiva, dronova i rasvete", modeHint: "serijske kamere/objektive sa servisnim dnevnikom i prateće baterije/kablove u torbi" }
+      A: { code: "A", slug: "alati", label: "A • Alati i mašine", full: "Rentali građevinskog alata, mašina i skela", modeHint: "serijske mašine sa QR kodom i servisom (hilti, vibro ploče, agregati) i grupne skele/podupirače" },
+      B: { code: "B", slug: "event", label: "B • Event oprema", full: "Rentali šatora, stolova, stolica i ozvučenja", modeHint: "grupnu opremu po komadu (stolice, stolovi bez lepljenja QR na svaku stolicu) i pojedinačne šatore/ozvučenje" },
+      C: { code: "C", slug: "ski", label: "C • Ski i bike", full: "Ski, snoubord i e-bike rentali", modeHint: "brzo skeniranje skija i bordova na pultu za najviše 15 sekundi uz evidenciju depozita" },
+      D: { code: "D", slug: "foto", label: "D • Foto i video", full: "Rentali kamera, objektiva, dronova i rasvete", modeHint: "serijske kamere/objektive sa servisnim dnevnikom i prateće baterije/kablove u torbi" }
     };
 
     const STATUS_LABELS = {
@@ -1234,18 +1234,34 @@
       return BASE_CONTACTS.concat(store.customContacts || []);
     }
 
-    function formatSignatureBlock() {
+    function buildTargetedDemoLink(baseUrl, c) {
+      const raw = String(baseUrl || "").trim();
+      if (!raw) return "";
+      const slug = (c && NICHES[c.niche] && NICHES[c.niche].slug) || "alati";
+      try {
+        const u = new URL(raw);
+        u.searchParams.set("nisa", slug);
+        u.searchParams.set("cist", "1");
+        return u.toString();
+      } catch (e) {
+        const sep = raw.includes("?") ? "&" : "?";
+        return `${raw}${sep}nisa=${encodeURIComponent(slug)}&cist=1`;
+      }
+    }
+
+    function formatSignatureBlock(c) {
       const sig = store.signature || DEFAULT_SIGNATURE;
       const lines = [sig.name || "Mišo Aleksić"];
       if (sig.project) lines.push(`${sig.project} • softver za izdavanje i evidenciju opreme`);
       if (sig.email) lines.push(sig.email);
       if (sig.phone) lines.push(`Tel: ${sig.phone}`);
-      if (sig.demoLink) lines.push(`Kratak primer za Vašu radnju: ${sig.demoLink}`);
+      const targetedLink = buildTargetedDemoLink(sig.demoLink, c);
+      if (targetedLink) lines.push(`Kratak primer za Vašu radnju: ${targetedLink}`);
       return lines.join("\n");
     }
 
-    function applySignature(text) {
-      return String(text || "").replace(/\{\{POTPIS\}\}/g, formatSignatureBlock());
+    function applySignature(text, c) {
+      return String(text || "").replace(/\{\{POTPIS\}\}/g, formatSignatureBlock(c));
     }
 
     function getEntryPricingPhrase(c) {
@@ -1276,7 +1292,7 @@
             `${greet}\n\n` +
             `Samo kratko da proverim da naš prethodni email za ${c.name} nije promakao u dnevnoj gužvi.\n\n` +
             `Pravimo jednostavan domaći program Rentix za rentale opreme: prati ${niche.modeHint}, omogućava štampu QR nalepnica i njihovo skeniranje običnom kamerom telefona unutar same aplikacije (bez posebnog skenera), sprečava dupla izdavanja za isti vikend i završava revers sa slikom stanja i depozitom za 15 sekundi (cena posle probe je ${pricing}).\n\n` +
-            `Ako želite, mogu da Vam pošaljem kratak primer za Vašu radnju ili da se čujemo na 2 minuta. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.\n\n` +
+            `Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da se čujemo na 2 minuta ili da ubacimo deo Vaše opreme za probu, slobodno javite. Ako Vam ovo trenutno nije tema, samo odgovorite i neću više pisati.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1291,7 +1307,7 @@
             `• Kalendar koliko je tačno komada slobodno na izabrani datum.\n` +
             `• Skeniranje QR nalepnica kamerom telefona unutar same aplikacije (bez posebnih skenera) ili brz unos količine, slika stanja i depozit za najviše 15 sekundi.\n` +
             `• Gotov PDF revers i podsetnik za povraćaj bez skupe ERP integracije.\n\n` +
-            `Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da Vam pošaljem link ovde na email ili da se čujemo kratko telefonom?\n\n` +
+            `Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da prvo pogledate link ili da se čujemo kratko telefonom?\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1317,7 +1333,7 @@
             `• Razdvaja ${niche.modeHint} (QR nalepnice štampate iz aplikacije i skenirate običnom kamerom telefona unutar same aplikacije, bez posebnog skenera i bez instalacije).\n` +
             `• Samo izdavanje traje najviše 15 sekundi (skeniranje kamerom telefona ili izbor količine, kupac, opciona slika stanja i depozit).\n` +
             `• Automatski čuva PDF revers i sprečava preklapanje termina vikendom.\n\n` +
-            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu. Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?\n\n` +
+            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu. Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Javite kako Vam deluje ili ako želite da se čujemo na 2 minuta.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1331,7 +1347,7 @@
           `• Odvojen prikaz za grupnu opremu na količinu i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona direktno unutar same aplikacije (bez dodatnog hardvera).\n` +
           `• Na telefonu odmah vidite koliko komada je slobodno za određeni datum i ko kasni sa vraćanjem.\n` +
           `• Izdavanje sa slikom oštećenja, depozitom i gotovim PDF reversom završava se za 15 sekundi.\n\n` +
-          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${entryPricing}). Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?\n\n` +
+          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${entryPricing}). Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, javite pa možemo da ubacimo deo Vaše opreme ili da se čujemo na 2 minuta.\n\n` +
           `Srdačan pozdrav,\n{{POTPIS}}`
       };
     }
@@ -1610,17 +1626,17 @@
     function getActionEmailPayload(c, rec, st) {
       if (st === "sent_1") {
         const def2 = buildDefaultEmail(c, "second");
-        return { subject: def2.subject, body: applySignature(def2.body), kind: "2. email" };
+        return { subject: def2.subject, body: applySignature(def2.body, c), kind: "2. email" };
       }
       if (st === "replied" || st === "interested") {
         const defR = buildDefaultEmail(c, "reply_primer");
-        return { subject: defR.subject, body: applySignature(defR.body), kind: "odgovor sa primerom" };
+        return { subject: defR.subject, body: applySignature(defR.body, c), kind: "odgovor sa primerom" };
       }
       if (st === "declined") {
         const defT = buildDefaultEmail(c, "thanks");
-        return { subject: defT.subject, body: applySignature(defT.body), kind: "zahvala" };
+        return { subject: defT.subject, body: applySignature(defT.body, c), kind: "zahvala" };
       }
-      return { subject: rec.subject, body: applySignature(rec.body), kind: "1. email" };
+      return { subject: rec.subject, body: applySignature(rec.body, c), kind: "1. email" };
     }
 
     function getPrimaryActionLabel(st) {
@@ -1755,7 +1771,7 @@
               </ol>
             </div>
             <div class="drawer-foot">
-              <span>Oznaka <code>{{POTPIS}}</code> se automatski menja Vašim potpisom prilikom slanja ili kopiranja.</span>
+              <span>Oznaka <code>{{POTPIS}}</code> automatski ubacuje ciljani link za ovu nišu (<code>?nisa=${escapeHtml((NICHES[c.niche] && NICHES[c.niche].slug) || "alati")}&amp;cist=1</code>).</span>
               <div class="drawer-foot-actions">
                 <a class="btn btn-sm open-mailto-btn" href="#">Mail klijent</a>
                 <button class="btn btn-sm copy-subj-btn" type="button">Kopiraj naslov</button>
@@ -1806,7 +1822,7 @@
           if (st === "sent_1") {
             const p2 = buildDefaultEmail(c, "second");
             secondPingPreview.hidden = false;
-            secondPingPreviewText.textContent = `Naslov: ${p2.subject}\n\n${applySignature(p2.body)}`;
+            secondPingPreviewText.textContent = `Naslov: ${p2.subject}\n\n${applySignature(p2.body, c)}`;
           } else {
             secondPingPreview.hidden = true;
             secondPingPreviewText.textContent = "";
@@ -1928,7 +1944,7 @@
         });
 
         drawer.querySelector(".copy-body-btn").addEventListener("click", () => {
-          copyText(applySignature(msgBox.value), `Tekst emaila kopiran (${c.id})`);
+          copyText(applySignature(msgBox.value, c), `Tekst emaila kopiran (${c.id})`);
         });
 
         drawer.querySelector(".reset-tpl-btn").addEventListener("click", () => {
