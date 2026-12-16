@@ -1200,20 +1200,58 @@
     let pendingConfirmFn = null;
     let store = loadStore();
 
+    function migrateSavedBody(text) {
+      if (typeof text !== "string" || !text) return text;
+      return text
+        .replace(/domaći program Izdaj/g, "domaći program Rentix")
+        .replace(/jednostavan alat Izdaj/g, "jednostavan alat Rentix")
+        .replace(
+          "Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?",
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Javite kako Vam deluje ili ako želite da se čujemo na 2 minuta."
+        )
+        .replace(
+          "Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?",
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, javite pa možemo da ubacimo deo Vaše opreme ili da se čujemo na 2 minuta."
+        )
+        .replace(
+          "Ako želite, mogu da Vam pošaljem kratak primer za Vašu radnju ili da se čujemo na 2 minuta. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.",
+          "Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da se čujemo na 2 minuta ili da ubacimo deo Vaše opreme za probu, slobodno javite. Ako Vam ovo trenutno nije tema, samo odgovorite i neću više pisati."
+        )
+        .replace(
+          "Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da Vam pošaljem link ovde na email ili da se čujemo kratko telefonom?",
+          "Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da prvo pogledate link ili da se čujemo kratko telefonom?"
+        );
+    }
+
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          let migrated = false;
           const sig = Object.assign({}, DEFAULT_SIGNATURE, parsed.signature || {});
-          if (sig.project === "Izdaj") sig.project = "Rentix";
-          if (sig.demoLink === "https://izdaj-demo.pages.dev") sig.demoLink = "https://rentix-demo.pages.dev";
-          return {
-            records: parsed.records || {},
+          if (sig.project === "Izdaj") { sig.project = "Rentix"; migrated = true; }
+          if (sig.demoLink === "https://izdaj-demo.pages.dev") { sig.demoLink = "https://rentix-demo.pages.dev"; migrated = true; }
+          const records = parsed.records || {};
+          Object.keys(records).forEach((id) => {
+            if (records[id] && typeof records[id].body === "string") {
+              const updated = migrateSavedBody(records[id].body);
+              if (updated !== records[id].body) {
+                records[id].body = updated;
+                migrated = true;
+              }
+            }
+          });
+          const loaded = {
+            records: records,
             customContacts: Array.isArray(parsed.customContacts) ? parsed.customContacts : [],
             logs: Array.isArray(parsed.logs) ? parsed.logs : [],
             signature: sig
           };
+          if (migrated) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded)); } catch (e) {}
+          }
+          return loaded;
         }
       } catch (e) {}
       return {
