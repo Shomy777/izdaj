@@ -1207,19 +1207,35 @@
         .replace(/jednostavan alat Izdaj/g, "jednostavan alat Rentix")
         .replace(
           "Da li želite da Vam pošaljem kratak primer kako izgleda na telefonu?",
-          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Javite kako Vam deluje ili ako želite da se čujemo na 2 minuta."
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Slobodno odgovorite na ovaj email i javite kako Vam deluje."
+        )
+        .replace(
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Javite kako Vam deluje ili ako želite da se čujemo na 2 minuta.",
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Slobodno odgovorite na ovaj email i javite kako Vam deluje."
         )
         .replace(
           "Da li želite da Vam pošaljem kratak primer i pokažem uživo kako izgleda na telefonu?",
-          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, javite pa možemo da ubacimo deo Vaše opreme ili da se čujemo na 2 minuta."
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, samo odgovorite na ovaj email pa možemo ubaciti deo Vaše opreme za probu."
+        )
+        .replace(
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, javite pa možemo da ubacimo deo Vaše opreme ili da se čujemo na 2 minuta.",
+          "Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, samo odgovorite na ovaj email pa možemo ubaciti deo Vaše opreme za probu."
         )
         .replace(
           "Ako želite, mogu da Vam pošaljem kratak primer za Vašu radnju ili da se čujemo na 2 minuta. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.",
-          "Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da se čujemo na 2 minuta ili da ubacimo deo Vaše opreme za probu, slobodno javite. Ako Vam ovo trenutno nije tema, samo odgovorite i neću više pisati."
+          "Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da ubacimo deo Vaše opreme za besplatnu probu, samo odgovorite na ovaj email. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati."
+        )
+        .replace(
+          "Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da se čujemo na 2 minuta ili da ubacimo deo Vaše opreme za probu, slobodno javite. Ako Vam ovo trenutno nije tema, samo odgovorite i neću više pisati.",
+          "Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da ubacimo deo Vaše opreme za besplatnu probu, samo odgovorite na ovaj email. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati."
         )
         .replace(
           "Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da Vam pošaljem link ovde na email ili da se čujemo kratko telefonom?",
-          "Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da prvo pogledate link ili da se čujemo kratko telefonom?"
+          "Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Slobodno odgovorite na ovaj email kada pogledate link i javite utiske."
+        )
+        .replace(
+          "Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da prvo pogledate link ili da se čujemo kratko telefonom?",
+          "Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Slobodno odgovorite na ovaj email kada pogledate link i javite utiske."
         );
     }
 
@@ -1330,7 +1346,7 @@
             `${greet}\n\n` +
             `Samo kratko da proverim da naš prethodni email za ${c.name} nije promakao u dnevnoj gužvi.\n\n` +
             `Pravimo jednostavan domaći program Rentix za rentale opreme: prati ${niche.modeHint}, omogućava štampu QR nalepnica i njihovo skeniranje običnom kamerom telefona unutar same aplikacije (bez posebnog skenera), sprečava dupla izdavanja za isti vikend i završava revers sa slikom stanja i depozitom za 15 sekundi (cena posle probe je ${pricing}).\n\n` +
-            `Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da se čujemo na 2 minuta ili da ubacimo deo Vaše opreme za probu, slobodno javite. Ako Vam ovo trenutno nije tema, samo odgovorite i neću više pisati.\n\n` +
+            `Ispod u potpisu je link ka kratkom primeru za Vašu radnju (otvara se direktno na telefonu, bez registracije). Ako želite da ubacimo deo Vaše opreme za besplatnu probu, samo odgovorite na ovaj email. Ako Vam ovo trenutno nije tema, slobodno javite i neću više pisati.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1345,7 +1361,7 @@
             `• Kalendar koliko je tačno komada slobodno na izabrani datum.\n` +
             `• Skeniranje QR nalepnica kamerom telefona unutar same aplikacije (bez posebnih skenera) ili brz unos količine, slika stanja i depozit za najviše 15 sekundi.\n` +
             `• Gotov PDF revers i podsetnik za povraćaj bez skupe ERP integracije.\n\n` +
-            `Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Da li Vam više odgovara da prvo pogledate link ili da se čujemo kratko telefonom?\n\n` +
+            `Link ka kratkom primeru za Vašu radnju je već ispod u potpisu (radi odmah na telefonu, bez registracije). Ako Vam odgovara, možemo ubaciti Vaš spisak opreme iz Excela za besplatnu pilot probu bez ikakve obaveze. Slobodno odgovorite na ovaj email kada pogledate link i javite utiske.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1371,7 +1387,7 @@
             `• Razdvaja ${niche.modeHint} (QR nalepnice štampate iz aplikacije i skenirate običnom kamerom telefona unutar same aplikacije, bez posebnog skenera i bez instalacije).\n` +
             `• Samo izdavanje traje najviše 15 sekundi (skeniranje kamerom telefona ili izbor količine, kupac, opciona slika stanja i depozit).\n` +
             `• Automatski čuva PDF revers i sprečava preklapanje termina vikendom.\n\n` +
-            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu. Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Javite kako Vam deluje ili ako želite da se čujemo na 2 minuta.\n\n` +
+            `Pre puštanja razgovaramo sa vlasnicima rentala da proverimo šta Vam stvarno nedostaje u poslu. Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Slobodno odgovorite na ovaj email i javite kako Vam deluje.\n\n` +
             `Srdačan pozdrav,\n{{POTPIS}}`
         };
       }
@@ -1385,7 +1401,7 @@
           `• Odvojen prikaz za grupnu opremu na količinu i pojedinačne mašine sa QR nalepnicama koje skenirate kamerom telefona direktno unutar same aplikacije (bez dodatnog hardvera).\n` +
           `• Na telefonu odmah vidite koliko komada je slobodno za određeni datum i ko kasni sa vraćanjem.\n` +
           `• Izdavanje sa slikom oštećenja, depozitom i gotovim PDF reversom završava se za 15 sekundi.\n\n` +
-          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${entryPricing}). Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, javite pa možemo da ubacimo deo Vaše opreme ili da se čujemo na 2 minuta.\n\n` +
+          `Tražimo 3 do 5 rentala za besplatnu pilot probu pre zvaničnog starta (kasnije ${entryPricing}). Ispod u potpisu sam ostavio kratak primer za Vašu radnju da možete odmah da probate na telefonu (bez registracije). Ako Vam deluje korisno, samo odgovorite na ovaj email pa možemo ubaciti deo Vaše opreme za probu.\n\n` +
           `Srdačan pozdrav,\n{{POTPIS}}`
       };
     }
